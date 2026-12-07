@@ -67,20 +67,30 @@ public class ModItems
                     .fireResistant()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
 
+    // Same stats as the stone tools, but repaired with Guerk Ingots.
+    public static final Tier GUERK_TOOLS = new Tier()
+    {
+        @Override public int getUses() { return Tiers.STONE.getUses(); }
+        @Override public float getSpeed() { return Tiers.STONE.getSpeed(); }
+        @Override public float getAttackDamageBonus() { return Tiers.STONE.getAttackDamageBonus(); }
+        @Override public int getLevel() { return Tiers.STONE.getLevel(); }
+        @Override public int getEnchantmentValue() { return Tiers.STONE.getEnchantmentValue(); }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(GUERK_INGOT.get()); }
+    };
     public static final RegistryObject<SwordItem> GUERK_SWORD = ITEMS.register("guerk_sword",
-            () -> new SwordItem(Tiers.STONE, 3, -2.4f, new Item.Properties()
+            () -> new SwordItem(GUERK_TOOLS, 3, -2.4f, new Item.Properties()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
     public static final RegistryObject<PickaxeItem> GUERK_PICKAXE = ITEMS.register("guerk_pickaxe",
-            () -> new PickaxeItem(Tiers.STONE, 1, -2.8f, new Item.Properties()
+            () -> new PickaxeItem(GUERK_TOOLS, 1, -2.8f, new Item.Properties()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
     public static final RegistryObject<AxeItem> GUERK_AXE = ITEMS.register("guerk_axe",
-            () -> new AxeItem(Tiers.STONE, 7, -3.2f, new Item.Properties()
+            () -> new AxeItem(GUERK_TOOLS, 7, -3.2f, new Item.Properties()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
     public static final RegistryObject<ShovelItem> GUERK_SHOVEL = ITEMS.register("guerk_shovel",
-            () -> new ShovelItem(Tiers.STONE, 1.5f, -3, new Item.Properties()
+            () -> new ShovelItem(GUERK_TOOLS, 1.5f, -3, new Item.Properties()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
     public static final RegistryObject<HoeItem> GUERK_HOE = ITEMS.register("guerk_hoe",
-            () -> new HoeItem(Tiers.STONE, -1, -2, new Item.Properties()
+            () -> new HoeItem(GUERK_TOOLS, -1, -2, new Item.Properties()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
 
     // Same stats as chainmail, like the tools stone. The name finds textures/models/armor/guerk_layer_1.png.

@@ -1,0 +1,12 @@
+{
+  "comment": "Guerk is worth as much as iron. ProjectE works out nuggets, blocks, tools and armor from the recipes.",
+  "values": {
+    "before": {
+      "minecraftrequiem:guerk_ingot": 256,
+      "minecraftrequiem:raw_guerk": 256,
+      "minecraftrequiem:guerk_dust": 256,
+      "minecraftrequiem:guerk_ore": 256,
+      "minecraftrequiem:deepslate_guerk_ore": 256
+    }
+  }
+}

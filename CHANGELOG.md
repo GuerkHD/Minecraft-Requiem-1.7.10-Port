@@ -4,6 +4,12 @@
 
 - Tinkers' Construct: Guerk tools and armor melt back into the ingots they took, like the iron ones; damaged ones give
   less.
+- Guerk tools are repaired with Guerk Ingots on the anvil instead of cobblestone; they stay as strong as stone tools.
+- Chests can hold Guerk Ingots, tools and armor wherever they can hold the iron ones, with the same odds, counts and
+  enchantments.
+- Create: crushing wheels crush Guerk Ore and Raw Guerk into Guerk Dust (with experience nuggets), and the millstone
+  grinds ingots into dust.
+- ProjectE: Guerk Ingot, Raw Guerk, Guerk Dust and Guerk Ore are worth 256 EMC, like iron.
 
 ## 1.2.0-1.19.2 (2026-12-05)
 
