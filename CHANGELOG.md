@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.1-1.19.2 (2026-12-07)
 
 - The ProjectE integration is removed again.
 - Guerk armor: lighter model texture with softer edges, closer to iron armor.
