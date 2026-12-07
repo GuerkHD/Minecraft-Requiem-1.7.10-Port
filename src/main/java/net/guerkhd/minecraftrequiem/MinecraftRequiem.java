@@ -25,13 +25,12 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 
-@Mod(modid = MinecraftRequiem.MOD_ID, name = MinecraftRequiem.MOD_NAME, version = MinecraftRequiem.VERSION,
+@Mod(modid = MinecraftRequiem.MOD_ID, name = MinecraftRequiem.MOD_NAME, version = Tags.VERSION,
         guiFactory = "net.guerkhd.minecraftrequiem.client.ModGuiFactory")
 public class MinecraftRequiem
 {
     public static final String MOD_ID = "minecraftrequiem";
     public static final String MOD_NAME = "Minecraft Requiem";
-    public static final String VERSION = "1.2.1-1.7.10";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
     @Mod.Instance(MOD_ID)

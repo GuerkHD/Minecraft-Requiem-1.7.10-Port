@@ -12,8 +12,6 @@ public class ClientStandData
     private static boolean standUser;
     private static boolean standActive;
     private static int standID;
-    private static boolean bomb;
-    private static double maxY;
 
     // Until the server has sent its own: this installation's config.
     private static int[] costs = StandType.configCosts();
@@ -22,16 +20,6 @@ public class ClientStandData
     // System.currentTimeMillis() of the last awakening and the last failed ability, 0 = never.
     private static long awakenedAt;
     private static long abilityFailedAt;
-    //ID 0 = The World
-    //ID 1 = D4C
-    //ID 2 = Magician's Red
-    //ID 3 = C-Moon
-    //ID 4 = Weather Report
-    //ID 5 = Echoes Act 3
-    //ID 6 = Highway to Hell
-    //ID 7 = Killer Queen
-    //ID 8 = King Crimson
-    //ID 9 = Green Day
 
     public static boolean getStandUser()
     {
@@ -58,24 +46,6 @@ public class ClientStandData
     public static void setStandID(int standID)
     {
         ClientStandData.standID = standID;
-    }
-
-    public static boolean getBomb()
-    {
-        return bomb;
-    }
-    public static void setBomb(boolean bomb)
-    {
-        ClientStandData.bomb = bomb;
-    }
-
-    public static double getMaxY()
-    {
-        return maxY;
-    }
-    public static void setMaxY(double maxY)
-    {
-        ClientStandData.maxY = maxY;
     }
 
     public static int[] getCosts()

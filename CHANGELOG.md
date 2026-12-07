@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.2-1.7.10 (2026-12-07)
+
+- The World no longer teleports into walls and ceilings: it lands on the free block in front of the one looked at,
+  one lower below a ceiling. Weather Report's lightning strikes there too.
+- Stands float through blocks like in 1.19.2, so they stay behind their user even with their back to a wall.
+- Sheer Heart Attack drops to the ground instead of hovering where it was placed, and is no longer saved with the
+  chunk.
+- Killer Queen's ability only costs food when a bomb goes off.
+- Outside the Overworld, D4C's HUD shows the cost of the chorus teleport while there isn't enough food for the jump.
+- The HUD no longer leaves blending switched on for whatever is drawn after it.
+
 ## 1.2.1-1.7.10 (2026-12-05)
 
 - Every stand is an entity type of its own, like Sheer Heart Attack: health bar mods and anything else that names

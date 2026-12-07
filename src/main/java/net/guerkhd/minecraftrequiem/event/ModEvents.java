@@ -161,7 +161,6 @@ public class ModEvents
                 BombEffect.place(entity, player);
 
                 stand.setBomb(true);
-                stand.sync();
             }
         }
     }

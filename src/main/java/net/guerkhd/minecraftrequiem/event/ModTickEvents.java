@@ -93,7 +93,6 @@ public class ModTickEvents
         }
 
         stand.setBomb(false);
-        stand.sync();
     }
 
     private static void refreshThreeFreeze(EntityPlayer player, PlayerStand stand)

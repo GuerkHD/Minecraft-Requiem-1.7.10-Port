@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 
 /**
  * Killer Queen's second bomb. 1.19 used a baby turtle (NoAI, Silent, Invulnerable); turtles don't exist in 1.7.10.
- * It stays where it was placed and disappears once it no longer carries the Bomb effect.
+ * It drops to the ground where it was placed and disappears once it no longer carries the Bomb effect.
  * Part of Killer Queen, so only stand users see it (RenderSeeThrough), and it has no name tag.
  */
 public class EntitySheerHeartAttack extends EntityLiving
@@ -39,6 +39,15 @@ public class EntitySheerHeartAttack extends EntityLiving
     }
 
     /**
+     * Not saved with the chunk: without its user refreshing the Bomb effect it would only disappear again.
+     */
+    @Override
+    public boolean writeToNBTOptional(NBTTagCompound nbt)
+    {
+        return false;
+    }
+
+    /**
      * Only for Thaumcraft's entity aspects (ThaumcraftCompat).
      */
     @Override
@@ -59,9 +68,6 @@ public class EntitySheerHeartAttack extends EntityLiving
 
     @Override
     protected void updateEntityActionState() {    }
-
-    @Override
-    public void moveEntityWithHeading(float strafe, float forward) {    }
 
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount)

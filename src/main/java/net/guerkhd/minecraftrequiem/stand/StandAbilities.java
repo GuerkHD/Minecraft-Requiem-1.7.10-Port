@@ -22,7 +22,7 @@ import net.minecraft.world.WorldServer;
 import java.util.List;
 
 /**
- * The ability key (1.19 AbilityC2SPacket). All abilities cost food.
+ * The ability key (1.19 AbilityC2SPacket). All abilities but Highway to Hell's cost food.
  */
 public class StandAbilities
 {
@@ -184,11 +184,7 @@ public class StandAbilities
                     for(EntityPlayerMP play : list)
                     {
                         PlayerStand playStand = PlayerStand.get(play);
-                        if(playStand != null)
-                        {
-                            playStand.setMaxY(play.posY);
-                            playStand.sync();
-                        }
+                        if(playStand != null) playStand.setMaxY(play.posY);
 
                         play.addPotionEffect(new PotionEffect(ModEffects.GREEN_DAY.id, 500, 0));
                     }
@@ -277,12 +273,14 @@ public class StandAbilities
         if(food >= cost)
         {
             List<EntityLivingBase> list = level.getEntitiesWithinAABB(EntityLivingBase.class, player.boundingBox.expand(50, 50, 50));
+            boolean detonated = false;
 
             for(EntityLivingBase ent : list)
             {
                 if(BombEffect.isBombOf(ent, player))
                 {
                     BombEffect.remove(ent);
+                    detonated = true;
 
                     if(ent instanceof EntitySheerHeartAttack)
                     {
@@ -296,11 +294,9 @@ public class StandAbilities
                 }
             }
 
-            if(stand.getBomb())
-            {
-                stand.setBomb(false);
-                stand.sync();
-            }
+            stand.setBomb(false);
+            // The click is free when nothing went off.
+            if(!detonated) cost = 0;
         }
         else
         {
@@ -324,6 +320,5 @@ public class StandAbilities
         level.spawnEntityInWorld(heartAttack);
 
         stand.setBomb(true);
-        stand.sync();
     }
 }

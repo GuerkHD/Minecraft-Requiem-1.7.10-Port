@@ -15,12 +15,15 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 
 public class TeleportHelper
 {
     /**
      * Server side version of the 1.19 Entity.pick(distance, 1f, false): where the player is looking, blocks only.
+     * On a block, the spot in front of the face that was hit, so The World doesn't end up inside the block; below a
+     * ceiling one further down, so there is room for the head.
      */
     public static Vec3 pick(EntityLivingBase entity, double distance)
     {
@@ -34,7 +37,13 @@ public class TeleportHelper
                 Vec3.createVectorHelper(entity.posX, eyeY, entity.posZ),
                 Vec3.createVectorHelper(endX, endY, endZ), false);
 
-        if(hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) return hit.hitVec;
+        if(hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)
+        {
+            ForgeDirection side = ForgeDirection.getOrientation(hit.sideHit);
+            int y = hit.blockY + side.offsetY;
+            if(side == ForgeDirection.DOWN) y--;
+            return Vec3.createVectorHelper(hit.blockX + side.offsetX + 0.5, y, hit.blockZ + side.offsetZ + 0.5);
+        }
         return Vec3.createVectorHelper(endX, endY, endZ);
     }
 
