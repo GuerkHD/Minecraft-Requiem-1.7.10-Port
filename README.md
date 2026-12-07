@@ -13,36 +13,16 @@ The new ore and its corresponding items help with that.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.4.1.** A port of the 1.19.2 version 1.0.2.
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.4.1** · [Changelog](CHANGELOG.md)
 
-## Which version to use
+Both parts in one jar. The separate mods
+[Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10)
+and [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10)
+have the same content, are the recommended download and explain it in their READMEs.
 
-The two parts are also released as separate mods, and those are the recommended download:
+Put `minecraftrequiem-combined-1.4.1-1.7.10.jar` into the `mods` folder of every client and of the server. Don't mix
+it with the separate mods: the item IDs differ, so a world keeps its Guerk items only with the version it was started
+with.
 
-- [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10): the ore, its food, tools, armor and support for other mods
-- [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10): the stands
-
-This branch has both in one jar, like the 1.19 mod, with the same content and fixes as the separate mods
-(Gastrolithic Guerk 1.4.2, Minecraft Requiem 1.2.1). Their READMEs explain the content; [CHANGELOG.md](CHANGELOG.md) lists what changed compared to 1.19.2.
-
-Don't mix the two: put either `minecraftrequiem-combined-1.4.1-1.7.10.jar` or both separate jars into the `mods`
-folder of every client and of the server. The item IDs differ (`minecraftrequiem:guerk_ingot` here,
-`gastrolithicguerk:guerk_ingot` in Gastrolithic Guerk), so a world keeps its Guerk items only with the version it was
-started with.
-
-## Configuration
-
-Everything is in `config/minecraftrequiem-common.cfg`, also in the main menu under Mods, Minecraft Requiem, Config:
-stand costs and the cooldown of the ability key, Killer Queen's block damage, how stands are shown, the potion IDs
-(70-76), Guerk Ore spawn and the Tinkers' Construct material ID (218).
-
-## Building
-
-```
-./gradlew build
-```
-
-The jar ends up in `build/libs/` (the `-dev` jar is for development only). The build uses
-[RetroFuturaGradle](https://github.com/GTNewHorizons/RetroFuturaGradle) and downloads a Java 8 JDK by itself if needed.
-`./gradlew runClient` starts a development client. `tools/guerk_palette.py` checks the Guerk textures against the
-ingot's five colors and generates Molten Guerk, `tools/stand_textures.py` draws the stands and Sheer Heart Attack (both need Pillow).
+The config is `config/minecraftrequiem-common.cfg`, also in game under Mods, Minecraft Requiem, Config.
+`./gradlew build` puts the jar into `build/libs/`.
