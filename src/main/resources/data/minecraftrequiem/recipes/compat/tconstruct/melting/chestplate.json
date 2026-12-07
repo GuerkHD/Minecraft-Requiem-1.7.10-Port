@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "ingredient": {
+    "item": "minecraftrequiem:guerk_chestplate"
+  },
+  "result": {
+    "amount": 720,
+    "fluid": "minecraftrequiem:molten_guerk",
+    "unit_size": 10
+  },
+  "temperature": 500,
+  "time": 170
+}
