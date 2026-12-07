@@ -6,8 +6,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.block.ModBlocks;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
@@ -15,12 +17,14 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
+import java.lang.reflect.Method;
 import java.util.Random;
 
 /**
  * Tinkers' Construct:
  * - Molten Guerk: melting ore (2 ingots), Guerk Dust, nuggets, ingots and blocks in the smeltery and casting them back.
  *   Tinkers generates all of these from the ore dictionary once a fluid type called "Guerk" exists.
+ *   Guerk tools and armor melt like the iron ones: only undamaged, into the ingots they took.
  * - Guerk as a tool material (stats like the stone tier of the vanilla Guerk tools) that can be cast into tool parts.
  * - Guerk parts give tools the ability Hungry: Food Leech on hits and half a shank per mined ore, a 1/3 chance per part.
  */
@@ -54,9 +58,19 @@ public class TinkersCompat
     static void init() throws Exception
     {
         // Same call the Tinkers IMC handler makes, but under the name the ore dictionary recipes need.
-        Class.forName("tconstruct.library.crafting.FluidType")
-                .getMethod("registerFluidType", String.class, Block.class, int.class, int.class, Fluid.class, boolean.class)
+        Class<?> fluidType = Class.forName("tconstruct.library.crafting.FluidType");
+        fluidType.getMethod("registerFluidType", String.class, Block.class, int.class, int.class, Fluid.class, boolean.class)
                 .invoke(null, FLUID_TYPE, ModBlocks.GUERK_BLOCK, 0, MELTING_TEMPERATURE, moltenGuerk, true);
+
+        Object guerk = fluidType.getMethod("getFluidType", String.class).invoke(null, FLUID_TYPE);
+        Method addMelting = Class.forName("tconstruct.library.crafting.Smeltery").getMethod("addMelting", fluidType, ItemStack.class, int.class, int.class);
+        Item[] gear = {ModItems.GUERK_SWORD, ModItems.GUERK_PICKAXE, ModItems.GUERK_AXE, ModItems.GUERK_SHOVEL, ModItems.GUERK_HOE,
+                ModItems.GUERK_HELMET, ModItems.GUERK_CHESTPLATE, ModItems.GUERK_LEGGINGS, ModItems.GUERK_BOOTS};
+        int[] ingots = {2, 3, 3, 1, 2, 5, 8, 7, 4};
+        for(int i = 0; i < gear.length; i++)
+        {
+            addMelting.invoke(null, guerk, new ItemStack(gear[i], 1, 0), 0, ingots[i] * 144);
+        }
 
         int materialId = MinecraftRequiemCommonConfig.TINKERS_MATERIAL_ID;
 
