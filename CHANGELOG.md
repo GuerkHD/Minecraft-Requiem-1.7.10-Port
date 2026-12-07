@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2-1.7.10 (2026-12-07)
+
+- New description in the mod list.
+
 ## 1.4.1-1.7.10 (2026-12-07)
 
 - The ProjectE integration is removed again.
