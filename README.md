@@ -57,7 +57,6 @@ None of these are needed; each integration only runs if the mod is installed.
 | Applied Energistics 2 | Quartz Grindstone: ore to 1 Guerk Dust + 90 % chance of a second, ingot to 1 |
 | Railcraft | Rock Crusher: ore to 2 Guerk Dust |
 | Thaumcraft 4 | Aspects for all items and blocks: scannable, and they give essentia in the Crucible and Alchemical Furnace. The Infernal Furnace gives bonus Guerk Nuggets for the ore, as for iron |
-| ProjectE | EMC: Guerk Ingot, Guerk Dust and Guerk Ore are worth 256 like iron; nuggets, blocks, tools and armor follow from the recipes |
 
 ## Configuration
 

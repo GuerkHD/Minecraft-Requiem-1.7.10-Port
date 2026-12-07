@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The ProjectE integration is removed again.
+
 ## 1.4.0-1.7.10 (2026-12-07)
 
 - Tinkers' Construct: undamaged Guerk tools and armor melt back into the ingots they took, like the iron ones.
