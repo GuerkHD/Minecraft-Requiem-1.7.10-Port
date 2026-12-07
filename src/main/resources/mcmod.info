@@ -2,7 +2,7 @@
 {
   "modid": "gastrolithicguerk",
   "name": "Gastrolithic Guerk",
-  "description": "An edible ore, food themed tools and support for other mods' machines.",
+  "description": "An ore that can be eaten. The ground has never been tastier!",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "",
