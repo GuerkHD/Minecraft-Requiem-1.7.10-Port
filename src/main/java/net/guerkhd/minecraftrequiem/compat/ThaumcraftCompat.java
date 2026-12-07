@@ -14,7 +14,8 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 
 /**
- * Thaumcraft 4: aspects for every item and block, so they can be scanned and smelted into essentia, and for the
+ * Thaumcraft 4: aspects for every item and block, so they can be scanned and smelted into essentia, and bonus
+ * nuggets for the ore in the Infernal Furnace. and for the
  * stands and Sheer Heart Attack, which only stand users can scan (EntityStand.shownHere).
  * Thaumcraft adds the tool aspects (Telum, Perfodio, Instrumentum, Meto) and Tutamen for armor by itself.
  * At most 50 in total per item, or the Alchemical Furnace won't take it.
@@ -55,6 +56,10 @@ class ThaumcraftCompat
         tag(ModItems.GUERK_CHESTPLATE, "metallum", 24, "fames", 12);
         tag(ModItems.GUERK_LEGGINGS, "metallum", 21, "fames", 10);
         tag(ModItems.GUERK_BOOTS, "metallum", 12, "fames", 6);
+
+        // Extra nuggets when the Infernal Furnace smelts the ore, as Thaumcraft gives iron and gold.
+        Class.forName("thaumcraft.api.ThaumcraftApi").getMethod("addSmeltingBonus", String.class, ItemStack.class)
+                .invoke(null, "oreGuerk", new ItemStack(ModItems.GUERK_NUGGET, 0, 0));
 
         tag(ModBlocks.GOLD_INFUSED_OBSIDIAN, "metallum", 12, "lucrum", 8, "terra", 2, "ignis", 2, "tenebrae", 1);
         tag(ModItems.STAND_ARROW_TIP, "spiritus", 8, "praecantatio", 8, "metallum", 8, "lucrum", 8);

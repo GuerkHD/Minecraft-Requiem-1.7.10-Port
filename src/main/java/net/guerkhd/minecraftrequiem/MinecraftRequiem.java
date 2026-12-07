@@ -19,6 +19,7 @@ import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.item.ModRecipes;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.proxy.CommonProxy;
+import net.guerkhd.minecraftrequiem.world.GuerkLoot;
 import net.guerkhd.minecraftrequiem.world.GuerkOreGenerator;
 import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
@@ -63,6 +64,7 @@ public class MinecraftRequiem
     public void init(FMLInitializationEvent event)
     {
         ModRecipes.register();
+        GuerkLoot.register();
         ModCompat.init();
         GameRegistry.registerWorldGenerator(new GuerkOreGenerator(), 0);
 

@@ -29,7 +29,8 @@ public class ModItems
     public static Item REQUIEM_ARROW_TIP;
     public static Item REMOVER_ARROW;
 
-    // Same stats as the vanilla stone tools, like Tiers.STONE in 1.19.
+    // Same stats as the vanilla stone tools, but repaired with Guerk Ingots.
+    public static final Item.ToolMaterial GUERK_TOOLS = EnumHelper.addToolMaterial("GUERK", 1, 131, 4.0f, 1.0f, 5);
     public static Item GUERK_SWORD;
     public static Item GUERK_PICKAXE;
     public static Item GUERK_AXE;
@@ -55,13 +56,14 @@ public class ModItems
         REQUIEM_ARROW_TIP = register("requiem_arrow_tip", new Item().setMaxStackSize(1));
         REMOVER_ARROW = register("remover_arrow", new StandRemoverArrowItem().setMaxStackSize(1));
 
-        GUERK_SWORD = register("guerk_sword", new ItemSword(Item.ToolMaterial.STONE));
-        GUERK_PICKAXE = register("guerk_pickaxe", new ModPickaxeItem(Item.ToolMaterial.STONE));
-        GUERK_AXE = register("guerk_axe", new ModAxeItem(Item.ToolMaterial.STONE));
-        GUERK_SHOVEL = register("guerk_shovel", new ItemSpade(Item.ToolMaterial.STONE));
-        GUERK_HOE = register("guerk_hoe", new ItemHoe(Item.ToolMaterial.STONE));
-
+        GUERK_TOOLS.customCraftingMaterial = GUERK_INGOT;
         GUERK_ARMOR.customCraftingMaterial = GUERK_INGOT;
+        GUERK_SWORD = register("guerk_sword", new ItemSword(GUERK_TOOLS));
+        GUERK_PICKAXE = register("guerk_pickaxe", new ModPickaxeItem(GUERK_TOOLS));
+        GUERK_AXE = register("guerk_axe", new ModAxeItem(GUERK_TOOLS));
+        GUERK_SHOVEL = register("guerk_shovel", new ItemSpade(GUERK_TOOLS));
+        GUERK_HOE = register("guerk_hoe", new ItemHoe(GUERK_TOOLS));
+
         GUERK_HELMET = register("guerk_helmet", new ModArmorItem(GUERK_ARMOR, 0));
         GUERK_CHESTPLATE = register("guerk_chestplate", new ModArmorItem(GUERK_ARMOR, 1));
         GUERK_LEGGINGS = register("guerk_leggings", new ModArmorItem(GUERK_ARMOR, 2));
