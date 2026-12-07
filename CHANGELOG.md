@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0-1.19.2 (2026-12-07)
 
 - Tinkers' Construct: Guerk tools and armor melt back into the ingots they took, like the iron ones; damaged ones give
   less.
