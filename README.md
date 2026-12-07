@@ -6,74 +6,51 @@ The stands use food and hunger as their main resource for their abilities.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.2.1.** A port of the 1.19.2 version 1.0.2; what changed is in
-[CHANGELOG.md](CHANGELOG.md).
-
-## Installation
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.2.1** · [Changelog](CHANGELOG.md)
 
 Put `minecraftrequiem-1.2.1-1.7.10.jar` into the `mods` folder of every client and of the server.
-The companion mod [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10),
-an edible ore that helps keeping the food bar up, is optional. Each mod works without the other.
-With Thaumcraft 4, the mod's items and block have aspects, and stand users can scan stands.
+[Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10),
+an edible ore, helps keeping the food bar up but isn't needed.
 
 ## Getting a stand
 
-| Item | Recipe | Use |
+| Item | Recipe | Right click |
 | --- | --- | --- |
-| Gold Infused Obsidian | obsidian surrounded by 8 gold ingots | only for the arrow tips |
-| Stand Arrow Tip | a nether star surrounded by Gold Infused Obsidian, top corners empty | |
-| Requiem Arrow Tip | like the Stand Arrow Tip, with an enchanted golden apple at the bottom center | |
-| Stand Arrow | tip, stick and feather in a column | right click: a random stand for the XP of 30 levels. Below level 30 it kills you. |
-| Requiem Arrow | tip, stick and feather in a column | right click: a random stand, no level needed |
-| Stand Remover Arrow | Requiem Arrow + milk bucket | right click: removes your stand (2 hearts of magic damage), used up |
+| Gold Infused Obsidian | obsidian surrounded by 8 gold ingots | |
+| Stand Arrow Tip | nether star surrounded by Gold Infused Obsidian, top corners empty | |
+| Requiem Arrow Tip | like the Stand Arrow Tip, enchanted golden apple at the bottom | |
+| Stand Arrow | tip, stick and feather in a column | a random stand for 30 levels; below level 30 it kills you |
+| Requiem Arrow | tip, stick and feather in a column | a random stand |
+| Stand Remover Arrow | Requiem Arrow + milk bucket | removes your stand |
 
-The arrows only work for players without a stand. Dying doesn't take the stand away.
-
-Operators can also use `/stand give <player> <stand|random>` (e.g. `the_world`, `king_crimson`; replaces the
-current stand) and `/stand remove <player>`.
-
-## Controls
-
-- **G** summons and unsummons the stand, **V** uses its ability. Both can be changed under Controls, Minecraft Requiem.
-- While the stand is out, the top left corner shows its head, its name and what the ability costs, as hunger shanks.
-  They turn grey while you can't afford it and flash red when the ability fails for lack of food. Highway to Hell
-  costs health instead and shows what you hold, the item V hits you with.
-- Stands and Sheer Heart Attack are half transparent, have no name tag and, like in the series, are only visible to
-  players who have a stand themselves.
+The arrows only work without a stand. Operators can use `/stand give <player> <stand|random>` and
+`/stand remove <player>`.
 
 ## Stands
 
+**G** summons the stand, **V** uses its ability, at most once a second. The top left corner shows what it costs.
+Only players with a stand can see stands.
+
 | Stand | Ability | Food |
 | --- | --- | --- |
-| The World | teleports you up to 20 blocks where you look and stops time within 10 blocks for a second: frozen creatures can neither move nor attack | 6 |
-| D4C | outside the overworld and with 17 food: back to the overworld spawn. Otherwise a random teleport like a chorus fruit. | 17 / 6 |
+| The World | teleports you up to 20 blocks and stops time around you for a second | 6 |
+| D4C | outside the overworld: back to the overworld spawn; otherwise a random teleport | 17 / 6 |
 | Magician's Red | shoots a fireball; fire resistance while the stand is out | 5 |
-| C-Moon | everything within 15 blocks floats up for 2 seconds | 7 |
-| Weather Report | starts a thunderstorm; during one, strikes lightning where you look | 6 |
-| Echoes Act 3 | passive: every hit you land pins the target down (3 Freeze) | 12 per hit |
-| Highway to Hell | V hits you with what you hold, like a left click; any damage you take also hits the closest creature within 20 blocks, which is marked with purple particles | health |
-| Killer Queen | your next hit turns the target into a bomb, V detonates it. Sneak + V places Sheer Heart Attack, which V detonates as well. Only you can detonate your bombs. | 7 |
-| King Crimson | Epitaph for 5 seconds: the next hit is skipped and you land behind the attacker, with Strength II | 9 |
-| Green Day | players within 15 blocks are poisoned whenever they go below their current height, the deeper the stronger; monsters are poisoned | 12 |
+| C-Moon | everything within 15 blocks floats up | 7 |
+| Weather Report | starts a thunderstorm; during one, lightning where you look | 6 |
+| Echoes Act 3 | passive: every hit pins the target down | 12 per hit |
+| Highway to Hell | hits you with what you hold; damage you take also hits the closest creature | health |
+| Killer Queen | your next hit makes the target a bomb, V detonates it; sneak + V: Sheer Heart Attack | 7 |
+| King Crimson | the next hit is skipped and you land behind the attacker, with Strength II | 9 |
+| Green Day | going down poisons nearby players; monsters are poisoned anyway | 12 |
 
-Food counts half shanks, so 6 is 3 shanks. In creative mode abilities are free. V works at most once a second.
+Food counts half shanks. In creative mode abilities are free.
 
 ## Configuration
 
-`config/minecraftrequiem-common.cfg`, also in the main menu under Mods, Minecraft Requiem, Config:
-
-- `stand_ability_costs`: the food costs above and the cooldown of V (20 ticks = 1 second).
-- `killer_queen_bombs`: whether the explosions break blocks.
-- `stands`: `onlyStandUsersSeeStands` is a server setting and sent to every client; `standOpacity` is up to each client (1.0 = solid).
-- `potion_ids`: the effect IDs 70-74 and 76. Only change them if another mod uses the same ones; client and server must match.
+`config/minecraftrequiem-common.cfg`, also in game under Mods, Minecraft Requiem, Config: ability costs and cooldown,
+Killer Queen's block damage, stand visibility and the potion IDs (70-74, 76).
 
 ## Building
 
-```
-./gradlew build
-```
-
-The jar ends up in `build/libs/` (the `-dev` jar is for development only). The build uses
-[RetroFuturaGradle](https://github.com/GTNewHorizons/RetroFuturaGradle) and downloads a Java 8 JDK by itself if needed.
-`./gradlew runClient` starts a development client. The textures of the stands and Sheer Heart Attack come from
-`tools/stand_textures.py` (needs Pillow).
+`./gradlew build` puts the jar into `build/libs/`. `tools/stand_textures.py` draws the stand textures.
