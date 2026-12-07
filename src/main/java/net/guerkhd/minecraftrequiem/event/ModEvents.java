@@ -137,12 +137,6 @@ public class ModEvents
         if(isConstipated(event.getEntity()) && event.getItem().isEdible()) event.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public static void onUseItemTick(LivingEntityUseItemEvent.Tick event)
-    {
-        if(isConstipated(event.getEntity()) && event.getItem().isEdible()) event.setCanceled(true);
-    }
-
     /**
      * Constipation: cake is eaten by clicking the block, so it isn't covered by the item events above.
      */

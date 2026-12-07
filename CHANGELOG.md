@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.3-1.19.2 (2026-12-07)
+
+- Sheer Heart Attack drops to the ground instead of hovering where it was placed, and is no longer saved with the
+  chunk.
+- Constipation that sets in during a meal no longer blocks it; the meal ends normally, as in the 1.7.10 version.
+- The HUD no longer leaves blending switched on for whatever is drawn after it.
+- New network version: 1.3.2 changed a packet, so clients and servers before 1.3.3 can't connect to 1.3.3.
+- README: fixed the remaining typos.
+
 ## 1.3.2-1.19.2 (2026-12-07)
 
 - Killer Queen's ability only costs food when a bomb goes off.

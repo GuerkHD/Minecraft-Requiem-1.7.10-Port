@@ -20,7 +20,7 @@ public class ModMessages
         return packetID++;
     }
 
-    private static final String PROTOCOL_VERSION = "3"; // count up whenever a packet changes
+    private static final String PROTOCOL_VERSION = "4"; // count up whenever a packet changes
 
     public static void register()
     {

@@ -24,10 +24,10 @@ public class ModEffects
     public static final RegistryObject<MobEffect> THREE_FREEZE = MOB_EFFECTS.register("three_freeze",
             () -> new ThreeFreezeEffect(MobEffectCategory.HARMFUL, 0));
     public static final RegistryObject<MobEffect> EPITAPH = MOB_EFFECTS.register("epitaph",
-            () -> new KCEffect(MobEffectCategory.BENEFICIAL, 0));
+            () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0) { });
     // Harmful: it used to be registered as beneficial, which matters for mods that cure bad effects.
     public static final RegistryObject<MobEffect> CONSTIPATION = MOB_EFFECTS.register("constipation",
-            () -> new ConstipationEffect(MobEffectCategory.HARMFUL, 0));
+            () -> new MobEffect(MobEffectCategory.HARMFUL, 0) { });
 
 
     public static void register(IEventBus eventBus)

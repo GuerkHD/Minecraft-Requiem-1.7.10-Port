@@ -94,6 +94,7 @@ public class StandHudOverlay
         {
             GuiComponent.blit(poseStack, x, y, HEAD_SIZE, HEAD_SIZE, STAND_ICON_UV, STAND_ICON_UV, HEAD_SIZE, HEAD_SIZE, 64, 64);
         }
+        RenderSystem.disableBlend();
     }
 
     /**
@@ -180,5 +181,6 @@ public class StandHudOverlay
             font.draw(poseStack, GO, 0, 0, ((int) (alpha * 255) << 24) | color);
             poseStack.popPose();
         }
+        RenderSystem.disableBlend();
     }
 }

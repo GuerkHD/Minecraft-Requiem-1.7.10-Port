@@ -1,6 +1,7 @@
 package net.guerkhd.minecraftrequiem.gametest;
 
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
+import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.entity.StandEntity;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
@@ -16,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
@@ -255,6 +257,24 @@ public class FixTests
             report("stand_behind_when_looking_down", String.format("stand entity, yaw 135, looking 80 degrees down, after 20 ticks: %.2f blocks %s the player", Math.abs(fwd), fwd > 0 ? "IN FRONT OF" : "behind"));
             level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             check(helper, fwd < -1.2, String.format("stand in front of or inside the player (%.2f)", fwd));
+            helper.succeed();
+        });
+    }
+
+    // Sheer Heart Attack drops to the ground where it was placed and isn't saved with the chunk.
+    @GameTest(template = "empty")
+    public static void sheer_heart_attack_falls(GameTestHelper helper)
+    {
+        net.guerkhd.minecraftrequiem.entity.SheerHeartAttack sha = net.guerkhd.minecraftrequiem.entity.SheerHeartAttack.create(helper.getLevel(), helper.absoluteVec(new Vec3(2.5, 4, 2.5)), 0f);
+        sha.addEffect(new MobEffectInstance(ModEffects.BOMB.get(), 100, 0, false, false));
+        helper.getLevel().addFreshEntity(sha);
+        double startY = sha.getY();
+        helper.runAfterDelay(30, () ->
+        {
+            double fallen = startY - sha.getY();
+            report("sheer_heart_attack_falls", String.format("fell %.2f blocks in 30 ticks, on the ground: %s, saved with the chunk: %s", fallen, sha.isOnGround(), sha.shouldBeSaved()));
+            check(helper, sha.isAlive() && sha.isOnGround() && fallen > 1.5, String.format("Sheer Heart Attack hovers (fell %.2f blocks)", fallen));
+            check(helper, !sha.shouldBeSaved(), "Sheer Heart Attack is saved with the chunk");
             helper.succeed();
         });
     }

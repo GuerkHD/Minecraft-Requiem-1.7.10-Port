@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Killer Queen's second bomb, a small tank with a skull (SheerHeartAttackModel). It used to be a baby turtle with NoAI
  * and a name tag, which grew up after 20 minutes and was hunted by zombies and skeletons.
- * It stays where it was placed and disappears once it no longer carries the Bomb effect.
+ * It drops to the ground where it was placed and disappears once it no longer carries the Bomb effect.
  * Part of Killer Queen, so only stand users see it.
  */
 public class SheerHeartAttack extends Mob
@@ -45,6 +45,15 @@ public class SheerHeartAttack extends Mob
         if(!level.isClientSide() && !hasEffect(ModEffects.BOMB.get())) discard();
     }
 
+    /**
+     * Not saved with the chunk: without its user refreshing the Bomb effect it would only disappear again.
+     */
+    @Override
+    public boolean shouldBeSaved()
+    {
+        return false;
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount)
     {
@@ -68,9 +77,6 @@ public class SheerHeartAttack extends Mob
 
     @Override
     protected void doPush(Entity entity) {    }
-
-    @Override
-    public void travel(Vec3 travelVector) {    }
 
     @Override
     public boolean canBeLeashed(Player player)
