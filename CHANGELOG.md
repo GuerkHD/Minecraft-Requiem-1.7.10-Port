@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Tinkers' Construct: undamaged Guerk tools and armor melt back into the ingots they took, like the iron ones.
+
 ## 1.3.0-1.7.10 (2026-12-05)
 
 - Guerk armor (Guerkhelm, Guerkharnisch, Guerkbeinschutz, Guerkstiefel): as strong as chainmail, crafted from Guerk
