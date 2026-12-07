@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2-1.19.2 (2026-12-07)
+
+- Killer Queen's ability only costs food when a bomb goes off.
+- Outside the Overworld, D4C's HUD shows the cost of the chorus teleport while there isn't enough food for the jump.
+- The GameTests are no longer in the mod jar.
+
 ## 1.3.1-1.19.2 (2026-12-07)
 
 - The ProjectE integration is removed again.

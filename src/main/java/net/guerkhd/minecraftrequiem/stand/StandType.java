@@ -85,13 +85,13 @@ public enum StandType
     }
 
     /**
-     * Food the ability key costs right now, 0 for none. D4C only crosses over outside the overworld;
-     * in the overworld it teleports at The World's price (StandAbilities).
+     * Food the ability key costs right now, 0 for none. D4C only crosses over outside the overworld and with enough
+     * food for it; otherwise it teleports at The World's price (StandAbilities).
      */
-    public int getCost(int[] costs, ResourceKey<Level> dimension)
+    public int getCost(int[] costs, ResourceKey<Level> dimension, int food)
     {
         if(this == UNKNOWN || costs == null || costs.length < STAND_COUNT) return 0;
-        if(this == D4C && dimension == Level.OVERWORLD) return costs[THE_WORLD.ordinal()];
+        if(this == D4C && (dimension == Level.OVERWORLD || food < costs[D4C.ordinal()])) return costs[THE_WORLD.ordinal()];
         return costs[ordinal()];
     }
 

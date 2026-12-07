@@ -91,7 +91,6 @@ public class ModTickEvents
         if(anyLeft) return;
 
         stand.setBomb(false);
-        stand.sync(player);
     }
 
     private static void refreshThreeFreeze(ServerPlayer player, PlayerStand stand)

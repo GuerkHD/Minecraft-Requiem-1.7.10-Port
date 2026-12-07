@@ -12,8 +12,6 @@ public class ClientStandData
     private static boolean standUser;
     private static boolean standActive;
     private static int standID;
-    private static boolean bomb;
-    private static double maxY;
 
     // Until the server has sent its own: this installation's config.
     private static int[] costs;
@@ -38,23 +36,11 @@ public class ClientStandData
         return StandType.byId(standID);
     }
 
-    public static boolean getBomb()
-    {
-        return bomb;
-    }
-
-    public static double getMaxY()
-    {
-        return maxY;
-    }
-
-    public static void set(boolean standUser, boolean standActive, int standID, boolean bomb, double maxY)
+    public static void set(boolean standUser, boolean standActive, int standID)
     {
         ClientStandData.standUser = standUser;
         ClientStandData.standActive = standActive;
         ClientStandData.standID = standID;
-        ClientStandData.bomb = bomb;
-        ClientStandData.maxY = maxY;
     }
 
     public static int[] getCosts()

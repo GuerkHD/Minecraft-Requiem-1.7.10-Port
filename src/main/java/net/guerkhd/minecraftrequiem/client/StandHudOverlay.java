@@ -70,7 +70,7 @@ public class StandHudOverlay
             return;
         }
 
-        int cost = standType.getCost(ClientStandData.getCosts(), mc.player.level.dimension());
+        int cost = standType.getCost(ClientStandData.getCosts(), mc.player.level.dimension(), mc.player.getFoodData().getFoodLevel());
         if(cost > 0) drawCost(mc, poseStack, textX, y + 10, cost, now);
     }
 

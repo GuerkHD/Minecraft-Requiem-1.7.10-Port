@@ -37,54 +37,56 @@ import static net.guerkhd.minecraftrequiem.gametest.BugReproTests.player;
 import static net.guerkhd.minecraftrequiem.gametest.BugReproTests.report;
 import static net.guerkhd.minecraftrequiem.gametest.BugReproTests.check;
 
-/** Nur für die gefixte Fassung: benutzt StandManager, StandType, StandEntity. */
+/**
+ * Tests of the fixes that need what only the fixed version has: StandManager, StandType, StandEntity.
+ */
 @GameTestHolder(MinecraftRequiem.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class FixTests
 {
     static PlayerStand stand(ServerPlayer p) { return p.getCapability(PlayerStandProvider.PLAYER_STAND).orElseThrow(IllegalStateException::new); }
 
-    // Fehler 1 und 2: Stand-Pfeil entscheidet auf dem Server, XP werden serverseitig abgezogen.
+    // The Stand Arrow decides on the server, and the server takes the XP.
     @GameTest(template = "empty")
-    public static void f01_stand_arrow_server_side(GameTestHelper helper)
+    public static void stand_arrow_server_side(GameTestHelper helper)
     {
         FakePlayer p = player(helper, "requiem_arrow");
-        p.giveExperiencePoints(2045); // genau Level 35
+        p.giveExperiencePoints(2045); // exactly level 35
         int xpBefore = p.totalExperience, levelBefore = p.experienceLevel;
         var first = ModItems.STAND_ARROW.get().use(helper.getLevel(), p, InteractionHand.MAIN_HAND);
         int xpAfter = p.totalExperience;
         PlayerStand s = stand(p);
-        report("f01", "erster Pfeil: " + first.getResult() + ", Stand " + s.getStandType() + ", XP " + xpBefore + " -> " + xpAfter + ", Level " + levelBefore + " -> " + p.experienceLevel);
-        check(helper, s.getStandUser(), "kein Stand vergeben");
-        check(helper, xpBefore - xpAfter == 1395, "XP-Abzug " + (xpBefore - xpAfter) + " statt 1395");
+        report("stand_arrow_server_side", "first arrow: " + first.getResult() + ", stand " + s.getStandType() + ", XP " + xpBefore + " -> " + xpAfter + ", level " + levelBefore + " -> " + p.experienceLevel);
+        check(helper, s.getStandUser(), "no stand given");
+        check(helper, xpBefore - xpAfter == 1395, "took " + (xpBefore - xpAfter) + " XP instead of 1395");
         p.getCooldowns().removeCooldown(ModItems.STAND_ARROW.get());
         var second = ModItems.STAND_ARROW.get().use(helper.getLevel(), p, InteractionHand.MAIN_HAND);
-        report("f01", "zweiter Pfeil mit Stand: " + second.getResult() + ", XP " + p.totalExperience);
-        check(helper, !(second.getResult().consumesAction()), "zweiter Pfeil trotz Stand angenommen");
+        report("stand_arrow_server_side", "second arrow with a stand: " + second.getResult() + ", XP " + p.totalExperience);
+        check(helper, !(second.getResult().consumesAction()), "second arrow accepted despite the stand");
         helper.succeed();
     }
 
-    // Fehler 10 und 16: Entfernungspfeil verbraucht sich und setzt die Bombe zurück.
+    // The Stand Remover Arrow is used up and clears the bomb, and it has a recipe.
     @GameTest(template = "empty")
-    public static void f10_remover_consumes_and_clears_bomb(GameTestHelper helper)
+    public static void remover_arrow_used_up_and_clears_bomb(GameTestHelper helper)
     {
         FakePlayer p = player(helper, "requiem_remover");
         PlayerStand s = stand(p);
         s.makeStandUser(); s.setStandID(StandType.KILLER_QUEEN.ordinal()); s.activateStand(); s.setBomb(true);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.REMOVER_ARROW.get()));
         ModItems.REMOVER_ARROW.get().use(helper.getLevel(), p, InteractionHand.MAIN_HAND);
-        report("f10", "nach dem Entfernungspfeil: standUser=" + s.getStandUser() + ", bomb=" + s.getBomb() + ", Pfeile in der Hand=" + p.getMainHandItem().getCount());
-        check(helper, !s.getStandUser() && !s.getBomb(), "Stand oder Bombe noch da");
-        check(helper, p.getMainHandItem().isEmpty(), "Pfeil nicht verbraucht");
+        report("remover_arrow_used_up_and_clears_bomb", "after the remover arrow: standUser=" + s.getStandUser() + ", bomb=" + s.getBomb() + ", arrows in hand=" + p.getMainHandItem().getCount());
+        check(helper, !s.getStandUser() && !s.getBomb(), "stand or bomb still there");
+        check(helper, p.getMainHandItem().isEmpty(), "arrow not used up");
         var recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(MinecraftRequiem.MOD_ID, "remover_arrow"));
-        report("f16", "Rezept remover_arrow geladen: " + recipe.isPresent());
-        check(helper, recipe.isPresent(), "Rezept fehlt");
+        report("remover_arrow_used_up_and_clears_bomb", "recipe remover_arrow loaded: " + recipe.isPresent());
+        check(helper, recipe.isPresent(), "recipe missing");
         helper.succeed();
     }
 
-    // Fehler 9 und 12: Bombe ohne Ziel wird zurückgesetzt, Feuerresistenz kommt nach Milch wieder.
+    // A bomb without a target is cleared, and Magician's Red's fire resistance comes back after milk.
     @GameTest(template = "empty")
-    public static void f09_f12_player_tick_helpers(GameTestHelper helper)
+    public static void lost_bomb_cleared_and_fire_resistance_kept(GameTestHelper helper)
     {
         FakePlayer p = player(helper, "requiem_tick");
         PlayerStand s = stand(p);
@@ -94,37 +96,37 @@ public class FixTests
             Method checkBomb = net.guerkhd.minecraftrequiem.event.ModTickEvents.class.getDeclaredMethod("clearLostBomb", ServerPlayer.class, PlayerStand.class);
             checkBomb.setAccessible(true);
             checkBomb.invoke(null, p, s);
-            report("f09", "Bombe ohne Ziel nach clearLostBomb: bomb=" + s.getBomb());
-            check(helper, !(s.getBomb()), "Bomben-Flag bleibt gesetzt");
+            report("lost_bomb_cleared_and_fire_resistance_kept", "bomb without a target after clearLostBomb: bomb=" + s.getBomb());
+            check(helper, !(s.getBomb()), "bomb flag stays set");
             StandManager.keepStandEffects(p, s);
             boolean first = p.hasEffect(MobEffects.FIRE_RESISTANCE);
-            p.removeAllEffects(); // Milch
+            p.removeAllEffects(); // milk
             StandManager.keepStandEffects(p, s);
             boolean again = p.hasEffect(MobEffects.FIRE_RESISTANCE);
-            report("f12", "Feuerresistenz: gesetzt=" + first + ", nach Milch wieder da=" + again);
-            check(helper, first && again, "Feuerresistenz fehlt");
+            report("lost_bomb_cleared_and_fire_resistance_kept", "fire resistance: given=" + first + ", back after milk=" + again);
+            check(helper, first && again, "fire resistance missing");
         }
         catch(ReflectiveOperationException e) { helper.fail("Reflection: " + e); }
         helper.succeed();
     }
 
-    // Fehler 17: Die Erzader kommt jetzt allein aus dem Datapack-JSON.
+    // The ore vein comes from the datapack JSON alone.
     @GameTest(template = "empty")
-    public static void f17_ore_from_json(GameTestHelper helper)
+    public static void ore_from_datapack_json(GameTestHelper helper)
     {
         var access = helper.getLevel().registryAccess();
         var placed = access.registryOrThrow(Registry.PLACED_FEATURE_REGISTRY).getOptional(new ResourceLocation(MinecraftRequiem.MOD_ID, "guerk_ore_placed"));
         var configured = access.registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOptional(new ResourceLocation(MinecraftRequiem.MOD_ID, "guerk_ore"));
         String size = configured.map(ConfiguredFeature::config).filter(c -> c instanceof OreConfiguration).map(c -> String.valueOf(((OreConfiguration) c).size)).orElse("-");
-        report("f17", "placed_feature da: " + placed.isPresent() + ", configured_feature da: " + configured.isPresent() + ", Adergroesse " + size
-                + ", Platzierung " + placed.map(PlacedFeature::placement).map(Object::toString).orElse("-"));
-        check(helper, placed.isPresent() && "5".equals(size), "Erz-JSON nicht geladen");
+        report("ore_from_datapack_json", "placed feature: " + placed.isPresent() + ", configured feature: " + configured.isPresent() + ", vein size " + size
+                + ", placement " + placed.map(PlacedFeature::placement).map(Object::toString).orElse("-"));
+        check(helper, placed.isPresent() && "5".equals(size), "ore JSON not loaded");
         helper.succeed();
     }
 
-    // Fehler 8/21: der Punkt hinter einem Entity hängt nicht an der Neigung.
+    // The spot behind an entity doesn't depend on where it looks up or down.
     @GameTest(template = "empty")
-    public static void f08_behind_ignores_pitch(GameTestHelper helper)
+    public static void behind_ignores_pitch(GameTestHelper helper)
     {
         Zombie z = helper.spawn(EntityType.ZOMBIE, new Vec3(2.5, 1, 2.5));
         z.setNoAi(true);
@@ -133,14 +135,14 @@ public class FixTests
         double dist = Math.sqrt(Math.pow(b.x - z.getX(), 2) + Math.pow(b.z - z.getZ(), 2));
         Vec3 view = z.getViewVector(1f);
         double old = Math.sqrt(Math.pow(view.x * 1.5, 2) + Math.pow(view.z * 1.5, 2));
-        report("f08", String.format("Abstand bei 80 Grad Neigung: neu %.2f, alt (behindTP) %.2f Bloecke", dist, old));
-        check(helper, Math.abs(dist - 1.5) < 1e-6, "Abstand " + dist);
+        report("behind_ignores_pitch", String.format("distance at 80 degrees pitch: new %.2f, old (behindTP) %.2f blocks", dist, old));
+        check(helper, Math.abs(dist - 1.5) < 1e-6, "distance " + dist);
         helper.succeed();
     }
 
-    // Fehler 18 bis 20: Stand-Entity spawnt, blockiert kein Bett und räumt sich ohne Besitzer selbst weg.
+    // The stand entity spawns, doesn't keep its user from sleeping and removes itself once its owner is gone.
     @GameTest(template = "empty")
-    public static void f20_stand_entity(GameTestHelper helper)
+    public static void stand_entity_lifecycle(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
         level.setDayTime(18000);
@@ -151,31 +153,31 @@ public class FixTests
         FakePlayer p = player(helper, "requiem_stand");
         Vec3 at = helper.absoluteVec(new Vec3(2.5, 1, 3.5));
         p.setPos(at.x, at.y, at.z);
-        level.addNewPlayer(p); // damit StandEntity.tick seinen Besitzer findet
+        level.addNewPlayer(p); // so StandEntity.tick finds its owner
         PlayerStand s = stand(p);
         s.makeStandUser(); s.setStandID(StandType.THE_WORLD.ordinal()); s.activateStand();
         StandManager.ensureStandEntity(p, s);
         StandEntity entity = s.getStandEntity();
-        check(helper, entity != null && entity.isAlive(), "kein Stand-Entity");
+        check(helper, entity != null && entity.isAlive(), "no stand entity");
 
         helper.runAfterDelay(2, () ->
         {
-            report("f20", "Stand-Entity nach 2 Ticks: lebt=" + entity.isAlive() + ", Abstand zum Besitzer " + String.format("%.2f", entity.distanceTo(p)) + " Bloecke");
-            check(helper, entity.isAlive(), "Stand-Entity verschwunden, obwohl der Besitzer da ist");
+            report("stand_entity_lifecycle", "stand entity after 2 ticks: alive=" + entity.isAlive() + ", distance to owner " + String.format("%.2f", entity.distanceTo(p)) + " blocks");
+            check(helper, entity.isAlive(), "stand entity gone although its owner is there");
             var result = p.startSleepInBed(helper.absolutePos(head));
-            report("f19", "Schlafen mit Stand-Entity daneben: " + result.left().map(Object::toString).orElse("geschlafen"));
-            check(helper, result.right().isPresent(), "Stand-Entity blockiert das Bett: " + result);
+            report("stand_entity_lifecycle", "sleeping with the stand entity next to the bed: " + result.left().map(Object::toString).orElse("slept"));
+            check(helper, result.right().isPresent(), "stand entity blocks the bed: " + result);
             p.stopSleeping();
-            level.removePlayerImmediately(p, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); // Besitzer geht
+            level.removePlayerImmediately(p, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); // the owner leaves
         });
 
         helper.runAfterDelay(5, () ->
         {
-            report("f20", "Stand nach dem Verschwinden des Besitzers entfernt: " + entity.isRemoved());
-            check(helper, entity.isRemoved(), "verwaister Stand bleibt");
+            report("stand_entity_lifecycle", "stand removed after its owner left: " + entity.isRemoved());
+            check(helper, entity.isRemoved(), "orphaned stand stays");
             StandManager.ensureStandEntity(p, s);
-            report("f20", "ensureStandEntity spawnt neu: " + (s.getStandEntity() != null && s.getStandEntity() != entity));
-            check(helper, s.getStandEntity() != null && s.getStandEntity() != entity, "kein neuer Stand");
+            report("stand_entity_lifecycle", "ensureStandEntity spawns a new one: " + (s.getStandEntity() != null && s.getStandEntity() != entity));
+            check(helper, s.getStandEntity() != null && s.getStandEntity() != entity, "no new stand");
             helper.succeed();
         });
     }
@@ -192,9 +194,9 @@ public class FixTests
 
     static double horizontal(net.minecraft.world.entity.Entity a, net.minecraft.world.entity.Entity b) { return Math.sqrt(Math.pow(a.getX() - b.getX(), 2) + Math.pow(a.getZ() - b.getZ(), 2)); }
 
-    // Fehler 13 (gleicher Aufbau wie MasterTests): Stand-Entity eines anderen Spielers in 1 Block, Sheer Heart Attack in 2, Schwein in 4.
+    // Highway to Hell skips stands: another player's stand entity 1 block away, Sheer Heart Attack 2, a pig 4.
     @GameTest(template = "empty")
-    public static void f13_hth_skips_stands(GameTestHelper helper)
+    public static void hth_skips_stands(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
         FakePlayer user = standUser(helper, "requiem_hth", StandType.HIGHWAY_TO_HELL, 1.5);
@@ -210,15 +212,15 @@ public class FixTests
         pig.setNoAi(true);
         float pig0 = pig.getHealth(), sha0 = sha.getHealth();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(user, net.minecraft.world.damagesource.DamageSource.GENERIC, 4f));
-        report("f13", String.format("4 Schaden am Nutzer gespiegelt: Sheer Heart Attack %.0f -> %.0f, Schwein %.0f -> %.0f", sha0, sha.getHealth(), pig0, pig.getHealth()));
+        report("hth_skips_stands", String.format("4 damage to the user mirrored: Sheer Heart Attack %.0f -> %.0f, pig %.0f -> %.0f", sha0, sha.getHealth(), pig0, pig.getHealth()));
         level.removePlayerImmediately(other, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
-        check(helper, pig.getHealth() < pig0, "der Schaden ist an einem unverwundbaren Stand oder Sheer Heart Attack verpufft");
+        check(helper, pig.getHealth() < pig0, "the damage went to an invulnerable stand or Sheer Heart Attack");
         helper.succeed();
     }
 
-    // Fehler 18 (gleicher Aufbau wie MasterTests): Das Stand-Entity nach 3605 Ticks.
+    // The stand entity is still there and behind its owner after 3605 ticks.
     @GameTest(template = "empty", timeoutTicks = 3700)
-    public static void f18_stand_lasts(GameTestHelper helper)
+    public static void stand_entity_lasts(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
         FakePlayer owner = standUser(helper, "requiem_owner18", StandType.THE_WORLD, 1.5);
@@ -228,16 +230,16 @@ public class FixTests
         StandEntity entity = s.getStandEntity();
         helper.runAtTickTime(3605, () ->
         {
-            report("f18", "nach 3605 Ticks: lebt=" + entity.isAlive() + String.format(", Abstand zum Besitzer %.2f", horizontal(entity, owner)));
+            report("stand_entity_lasts", "after 3605 ticks: alive=" + entity.isAlive() + String.format(", distance to owner %.2f", horizontal(entity, owner)));
             level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
-            check(helper, entity.isAlive() && Math.abs(horizontal(entity, owner) - 1.5) < 0.1, "Stand nach 3 Minuten weg oder nicht mehr hinter dem Besitzer");
+            check(helper, entity.isAlive() && Math.abs(horizontal(entity, owner) - 1.5) < 0.1, "stand gone after 3 minutes or no longer behind its owner");
             helper.succeed();
         });
     }
 
-    // Fehler 21 (gleicher Aufbau wie MasterTests): Besitzer schaut 80 Grad nach unten.
+    // The stand stays behind its owner while they look 80 degrees down.
     @GameTest(template = "empty")
-    public static void f21_stand_behind_looking_down(GameTestHelper helper)
+    public static void stand_behind_when_looking_down(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
         FakePlayer owner = standUser(helper, "requiem_owner21", StandType.THE_WORLD, 2.5);
@@ -250,22 +252,22 @@ public class FixTests
         {
             double fx = -Math.sin(Math.toRadians(135)), fz = Math.cos(Math.toRadians(135));
             double fwd = (entity.getX() - owner.getX()) * fx + (entity.getZ() - owner.getZ()) * fz;
-            report("f21", String.format("Stand-Entity, Yaw 135, Blick 80 Grad nach unten, nach 20 Ticks: %.2f Bloecke %s dem Spieler", Math.abs(fwd), fwd > 0 ? "VOR" : "hinter"));
+            report("stand_behind_when_looking_down", String.format("stand entity, yaw 135, looking 80 degrees down, after 20 ticks: %.2f blocks %s the player", Math.abs(fwd), fwd > 0 ? "IN FRONT OF" : "behind"));
             level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
-            check(helper, fwd < -1.2, String.format("Stand steht vor oder im Spieler (%.2f)", fwd));
+            check(helper, fwd < -1.2, String.format("stand in front of or inside the player (%.2f)", fwd));
             helper.succeed();
         });
     }
 
-    // Highway to Hell: V ist ein echter, voll aufgeladener Schlag auf den Nutzer, der als gewoehnlicher Schaden ankommt.
+    // Highway to Hell's ability is a real, fully charged hit on its user that arrives as ordinary damage.
     @GameTest(template = "empty")
-    public static void f22_hth_hits_user(GameTestHelper helper)
+    public static void hth_hits_user(GameTestHelper helper)
     {
         float[] taken = {0};
         boolean[] generic = {false};
         FakePlayer p = new FakePlayer(helper.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "requiem_hth22"))
         {
-            { attackStrengthTicker = 100; } // voll aufgeladen
+            { attackStrengthTicker = 100; } // fully charged
 
             @Override
             public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount)
@@ -277,12 +279,12 @@ public class FixTests
         };
         ItemStack sword = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
         p.setItemInHand(InteractionHand.MAIN_HAND, sword);
-        // Eine FakePlayer tickt nicht, also uebernimmt sie die Werte des Schwerts nicht von selbst.
+        // A FakePlayer doesn't tick, so it doesn't pick up the sword's attributes by itself.
         p.getAttributes().addTransientAttributeModifiers(sword.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
         StandEntity.hitUser(p);
-        report("f22", "Diamantschwert auf den Nutzer: " + taken[0] + " Schaden (erwartet 7), gewoehnlicher Schaden: " + generic[0]
-                + ", Schwert abgenutzt: " + (sword.getDamageValue() > 0));
-        check(helper, taken[0] == 7f && generic[0] && sword.getDamageValue() > 0, "falscher Schlag");
+        report("hth_hits_user", "diamond sword on the user: " + taken[0] + " damage (expected 7), ordinary damage: " + generic[0]
+                + ", sword worn: " + (sword.getDamageValue() > 0));
+        check(helper, taken[0] == 7f && generic[0] && sword.getDamageValue() > 0, "wrong hit");
         helper.succeed();
     }
 }

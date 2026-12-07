@@ -38,10 +38,7 @@ public class StandRenderer extends MobRenderer<StandEntity, EntityModel<StandEnt
     @Override
     public void render(StandEntity stand, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light)
     {
-        EntityModel<StandEntity> standModel = models.get(stand.getStandType());
-        // Nothing to draw until the server has told the client which stand it is.
-        if(standModel == null) return;
-        model = standModel;
+        model = models.get(stand.getStandType());
         super.render(stand, yaw, partialTick, poseStack, buffers, light);
     }
 

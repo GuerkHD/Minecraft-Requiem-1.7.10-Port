@@ -198,11 +198,7 @@ public class StandAbilities
                     for(ServerPlayer play : list)
                     {
                         PlayerStand playStand = PlayerStand.get(play);
-                        if(playStand != null)
-                        {
-                            playStand.setMaxY(play.getY());
-                            playStand.sync(play);
-                        }
+                        if(playStand != null) playStand.setMaxY(play.getY());
 
                         // The mold shows: green particles (ModEffects).
                         play.addEffect(new MobEffectInstance(ModEffects.GREEN_DAY.get(), 500, 0, false, true, true));
@@ -343,11 +339,9 @@ public class StandAbilities
                 }
             }
 
-            if(stand.getBomb())
-            {
-                stand.setBomb(false);
-                stand.sync(player);
-            }
+            stand.setBomb(false);
+            // The click is free when nothing went off.
+            if(list.isEmpty()) cost = 0;
         }
         else
         {
@@ -366,6 +360,5 @@ public class StandAbilities
         level.addFreshEntity(heartAttack);
 
         stand.setBomb(true);
-        stand.sync(player);
     }
 }
