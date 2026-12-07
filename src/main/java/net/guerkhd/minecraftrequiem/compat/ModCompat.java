@@ -26,7 +26,7 @@ public class ModCompat
 
     /** For the @Mod annotation: load after these mods, so their recipe managers exist in init. */
     public static final String LOAD_AFTER = "after:" + TINKERS + ";after:" + IC2 + ";after:" + MEKANISM + ";after:ThermalExpansion;after:"
-            + ENDER_IO + ";after:" + AE2 + ";after:" + RAILCRAFT;
+            + ENDER_IO + ";after:" + AE2 + ";after:" + RAILCRAFT + ";after:" + THAUMCRAFT;
 
     public static void preInit()
     {

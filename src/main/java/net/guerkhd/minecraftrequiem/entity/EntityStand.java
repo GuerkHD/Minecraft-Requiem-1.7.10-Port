@@ -40,7 +40,9 @@ public abstract class EntityStand extends EntityLiving
         this.standType = standType;
         setSize(isChild() ? 0.3F : 0.6F, isChild() ? 0.9F : 1.8F);
         this.isImmuneToFire = true;
-        this.noClip = false;
+        // Floats through blocks like the 1.19 stands, which were moved with setPos: it stays behind its user even
+        // with their back to a wall. It's invulnerable, so being inside a block doesn't hurt it.
+        this.noClip = true;
         // Highway to Hell is drawn above the hitbox; don't let it vanish at the screen edge.
         this.ignoreFrustumCheck = true;
     }

@@ -46,9 +46,11 @@ public class ModEffects
         BOMB = add(new BombEffect(id(MinecraftRequiemCommonConfig.BOMB_ID, "bomb"), true, NO_PARTICLES));
         GREEN_DAY = add(new GreenDayEffect(id(MinecraftRequiemCommonConfig.GREEN_DAY_ID, "green_day"), true, GREEN_DAY_PARTICLES));
         THREE_FREEZE = add(new ThreeFreezeEffect(id(MinecraftRequiemCommonConfig.THREE_FREEZE_ID, "three_freeze"), true, NO_PARTICLES));
-        EPITAPH = add(new EpitaphEffect(id(MinecraftRequiemCommonConfig.EPITAPH_ID, "epitaph"), false, NO_PARTICLES, "epitaph"));
+        // King Crimson's Epitaph: the next hit is skipped and its user lands behind the attacker (ModEvents.timeSkip).
+        EPITAPH = add(new ModPotion(id(MinecraftRequiemCommonConfig.EPITAPH_ID, "epitaph"), false, NO_PARTICLES, "epitaph"));
+        // Eating is blocked in ModEvents while it is active.
         // Harmful: 1.19 registered it as beneficial by mistake (copied from Epitaph). Mods that cure bad effects check this.
-        CONSTIPATION = add(new ConstipationEffect(id(MinecraftRequiemCommonConfig.CONSTIPATION_ID, "constipation"), true, NO_PARTICLES));
+        CONSTIPATION = add(new ModPotion(id(MinecraftRequiemCommonConfig.CONSTIPATION_ID, "constipation"), true, NO_PARTICLES, "constipation"));
         LEVITATION = add(new LevitationEffect(id(MinecraftRequiemCommonConfig.LEVITATION_ID, "levitation"), true, NO_PARTICLES));
     }
 

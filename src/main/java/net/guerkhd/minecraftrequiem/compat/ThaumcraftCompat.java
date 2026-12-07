@@ -14,9 +14,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 
 /**
- * Thaumcraft 4: aspects for every item and block, so they can be scanned and smelted into essentia, and bonus
- * nuggets for the ore in the Infernal Furnace. and for the
- * stands and Sheer Heart Attack, which only stand users can scan (EntityStand.shownHere).
+ * Thaumcraft 4: aspects for every item and block, so they can be scanned and smelted into essentia, bonus nuggets
+ * for the ore in the Infernal Furnace, and aspects for the stands and Sheer Heart Attack, which only stand users can
+ * scan (EntityStand.shownHere).
  * Thaumcraft adds the tool aspects (Telum, Perfodio, Instrumentum, Meto) and Tutamen for armor by itself.
  * At most 50 in total per item, or the Alchemical Furnace won't take it.
  */

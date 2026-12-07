@@ -38,11 +38,7 @@ public class RenderStand extends RenderSeeThrough
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partialTicks)
     {
-        ModelBase model = models.get(((EntityStand) entity).getStandType());
-        // Nothing to draw until the server has told the client which stand it is.
-        if(model == null) return;
-
-        mainModel = model;
+        mainModel = models.get(((EntityStand) entity).getStandType());
         super.doRender(entity, x, y, z, yaw, partialTicks);
     }
 

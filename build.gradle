@@ -3,7 +3,7 @@ plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
 }
 
-version = '1.4.1-1.7.10'
+version = '1.4.2-1.7.10'
 group = 'net.guerkhd.minecraftrequiem'
 base {
     archivesName = 'minecraftrequiem-combined'
@@ -19,6 +19,12 @@ java {
 minecraft {
     mcVersion = '1.7.10'
     username = 'Developer'
+    // The version for @Mod, so it is only set here.
+    injectedTags.put('VERSION', project.version)
+}
+
+tasks.named('injectTags', com.gtnewhorizons.retrofuturagradle.mcp.InjectTagsTask) {
+    outputClassName.set('net.guerkhd.minecraftrequiem.Tags')
 }
 
 repositories {

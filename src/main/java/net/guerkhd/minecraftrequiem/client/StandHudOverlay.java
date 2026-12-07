@@ -81,7 +81,7 @@ public class StandHudOverlay
             return;
         }
 
-        int cost = standType.getCost(ClientStandData.getCosts(), mc.thePlayer.dimension);
+        int cost = standType.getCost(ClientStandData.getCosts(), mc.thePlayer.dimension, mc.thePlayer.getFoodStats().getFoodLevel());
         if(cost > 0) drawCost(mc, textX, y + 10, cost, now);
     }
 
@@ -111,6 +111,7 @@ public class StandHudOverlay
         {
             Gui.func_152125_a(x, y, STAND_ICON_UV, STAND_ICON_UV, HEAD_SIZE, HEAD_SIZE, HEAD_SIZE, HEAD_SIZE, 64, 64);
         }
+        GL11.glDisable(GL11.GL_BLEND);
     }
 
     /**
@@ -210,5 +211,6 @@ public class StandHudOverlay
             font.drawString(text, 0, 0, ((int) (alpha * 255) << 24) | 0xFFFFFF);
             GL11.glPopMatrix();
         }
+        GL11.glDisable(GL11.GL_BLEND);
     }
 }

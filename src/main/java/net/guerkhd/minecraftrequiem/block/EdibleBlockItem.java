@@ -37,7 +37,7 @@ public class EdibleBlockItem extends ItemBlock
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World level, EntityPlayer player)
     {
-        if(food != null && player.canEat(food.canAlwaysEat()))
+        if(food != null && player.canEat(false))
         {
             player.setItemInUse(stack, getMaxItemUseDuration(stack));
         }

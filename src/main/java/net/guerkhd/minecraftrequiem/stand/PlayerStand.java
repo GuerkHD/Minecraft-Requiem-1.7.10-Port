@@ -143,13 +143,14 @@ public class PlayerStand implements IExtendedEntityProperties
     }
 
     /**
-     * Sends everything to the client (replaces the five 1.19 *DataSyncS2CPacket classes).
+     * Sends what the client needs to its player (replaces the five 1.19 *DataSyncS2CPacket classes).
+     * The bomb and Green Day's height are only used on the server.
      */
     public void sync()
     {
         if(player instanceof EntityPlayerMP)
         {
-            ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY), (EntityPlayerMP) player);
+            ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID), (EntityPlayerMP) player);
         }
     }
 

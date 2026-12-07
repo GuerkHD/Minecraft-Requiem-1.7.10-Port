@@ -13,7 +13,7 @@ The new ore and its corresponding items help with that.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.4.1.** A port of the 1.19.2 version 1.0.2; what changed is in
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.4.2.** A port of the 1.19.2 version 1.0.2; what changed is in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Which version to use
@@ -25,7 +25,7 @@ The two parts are also released as separate mods, and those are the recommended 
 
 This branch has both in one jar, like the 1.19 mod, with the same content as the separate mods.
 
-Don't mix the two: put either `minecraftrequiem-combined-1.4.1-1.7.10.jar` or both separate jars into the `mods`
+Don't mix the two: put either `minecraftrequiem-combined-1.4.2-1.7.10.jar` or both separate jars into the `mods`
 folder of every client and of the server. The item IDs differ (`minecraftrequiem:guerk_ingot` here,
 `gastrolithicguerk:guerk_ingot` in Gastrolithic Guerk), so a world keeps its Guerk items only with the version it was
 started with.

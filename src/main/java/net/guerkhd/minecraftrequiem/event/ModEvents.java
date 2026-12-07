@@ -179,12 +179,6 @@ public class ModEvents
         if(isConstipatedEating(event.entityPlayer, event.item)) event.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public void onPlayerEatTick(PlayerUseItemEvent.Tick event)
-    {
-        if(isConstipatedEating(event.entityPlayer, event.item)) event.setCanceled(true);
-    }
-
     private static boolean isConstipatedEating(EntityPlayer player, ItemStack stack)
     {
         return stack != null && player.isPotionActive(ModEffects.CONSTIPATION) && stack.getItemUseAction() == EnumAction.eat;
@@ -244,7 +238,6 @@ public class ModEvents
                 BombEffect.place(entity, player);
 
                 stand.setBomb(true);
-                stand.sync();
             }
         }
     }
