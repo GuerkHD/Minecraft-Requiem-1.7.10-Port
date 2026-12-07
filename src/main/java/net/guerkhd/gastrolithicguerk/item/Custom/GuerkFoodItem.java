@@ -14,7 +14,6 @@ public class GuerkFoodItem extends ItemFood
     {
         super(food.getNutrition(), food.getSaturationModifier(), false);
         this.food = food;
-        if(food.canAlwaysEat()) setAlwaysEdible();
     }
 
     @Override

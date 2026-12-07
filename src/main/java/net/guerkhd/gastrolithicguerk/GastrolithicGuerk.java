@@ -24,13 +24,12 @@ import java.io.File;
 /**
  * Gastrolithic Guerk: an edible ore with food themed tools, plus support for other mods' machines.
  */
-@Mod(modid = GastrolithicGuerk.MOD_ID, name = GastrolithicGuerk.MOD_NAME, version = GastrolithicGuerk.VERSION, dependencies = ModCompat.LOAD_AFTER,
+@Mod(modid = GastrolithicGuerk.MOD_ID, name = GastrolithicGuerk.MOD_NAME, version = Tags.VERSION, dependencies = ModCompat.LOAD_AFTER,
         guiFactory = "net.guerkhd.gastrolithicguerk.client.ModGuiFactory")
 public class GastrolithicGuerk
 {
     public static final String MOD_ID = "gastrolithicguerk";
     public static final String MOD_NAME = "Gastrolithic Guerk";
-    public static final String VERSION = "1.4.2-1.7.10";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
     @Mod.Instance(MOD_ID)

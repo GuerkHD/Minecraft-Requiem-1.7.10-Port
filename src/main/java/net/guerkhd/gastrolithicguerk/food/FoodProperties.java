@@ -16,7 +16,6 @@ public class FoodProperties
     private final int nutrition;
     private final float saturationMod;
     private final boolean fast;
-    private final boolean alwaysEat;
     private final List<EffectEntry> effects;
 
     private FoodProperties(Builder builder)
@@ -24,7 +23,6 @@ public class FoodProperties
         this.nutrition = builder.nutrition;
         this.saturationMod = builder.saturationMod;
         this.fast = builder.fast;
-        this.alwaysEat = builder.alwaysEat;
         this.effects = builder.effects;
     }
 
@@ -36,11 +34,6 @@ public class FoodProperties
     public float getSaturationModifier()
     {
         return saturationMod;
-    }
-
-    public boolean canAlwaysEat()
-    {
-        return alwaysEat;
     }
 
     public int getEatDuration()
@@ -90,7 +83,6 @@ public class FoodProperties
         private int nutrition;
         private float saturationMod;
         private boolean fast;
-        private boolean alwaysEat;
         private final List<EffectEntry> effects = new ArrayList<EffectEntry>();
 
         public Builder nutrition(int nutrition)
@@ -108,12 +100,6 @@ public class FoodProperties
         public Builder fast()
         {
             this.fast = true;
-            return this;
-        }
-
-        public Builder alwaysEat()
-        {
-            this.alwaysEat = true;
             return this;
         }
 

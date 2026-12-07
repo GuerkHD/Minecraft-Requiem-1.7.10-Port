@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3-1.7.10 (2026-12-07)
+
+- Constipation that sets in during a meal no longer finishes it on the spot.
+
 ## 1.4.2-1.7.10 (2026-12-07)
 
 - New description in the mod list.
