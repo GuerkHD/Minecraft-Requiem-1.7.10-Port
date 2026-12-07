@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0-1.7.10 (2026-12-07)
 
 - Tinkers' Construct: undamaged Guerk tools and armor melt back into the ingots they took, like the iron ones.
 - Guerk tools are repaired with Guerk Ingots on the anvil instead of cobblestone; they stay as strong as stone tools.
