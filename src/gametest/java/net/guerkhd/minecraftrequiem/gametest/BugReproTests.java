@@ -35,7 +35,6 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import org.slf4j.Logger;
 
-import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.UUID;
@@ -76,30 +75,6 @@ public class BugReproTests
         int id = fresh.getCapability(PlayerStandProvider.PLAYER_STAND).map(PlayerStand::getStandID).orElse(-1);
         report("stand_survives_death", "after respawn: standUser=" + user + ", standID=" + id);
         check(helper, user && id == 7, "stand lost on death (standUser=" + user + ", standID=" + id + ")");
-        helper.succeed();
-    }
-
-    // Checks Minecraft, not the mod: in 1.19.2 ServerPlayer.moveTo(Vec3) sends a teleport packet itself, so the
-    // original version's The World needed no extra one.
-    @GameTest(template = "empty")
-    public static void moveto_sends_teleport(GameTestHelper helper)
-    {
-        ServerLevel level = helper.getLevel();
-        net.minecraft.server.level.ServerPlayer p = new net.minecraft.server.level.ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "requiem_move"), null);
-        new ServerGamePacketListenerImpl(level.getServer(), new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND), p);
-        Vec3 start = helper.absoluteVec(new Vec3(1.5, 1, 1.5));
-        p.setPos(start.x, start.y, start.z);
-        try
-        {
-            Field awaiting = ServerGamePacketListenerImpl.class.getDeclaredField("awaitingPositionFromClient");
-            awaiting.setAccessible(true);
-            check(helper, awaiting.get(p.connection) == null, "a teleport is pending before moveTo");
-            p.moveTo(helper.absoluteVec(new Vec3(3.5, 1, 3.5)));
-            Object pending = awaiting.get(p.connection);
-            report("moveto_sends_teleport", "after moveTo(Vec3) the server waits for the client to confirm the teleport to " + pending);
-            check(helper, pending != null, "moveTo sent no teleport packet");
-        }
-        catch(ReflectiveOperationException e) { helper.fail("Reflection: " + e); }
         helper.succeed();
     }
 
