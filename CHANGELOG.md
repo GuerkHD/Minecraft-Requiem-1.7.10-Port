@@ -3,6 +3,10 @@
 ## Unreleased
 
 - Tinkers' Construct: undamaged Guerk tools and armor melt back into the ingots they took, like the iron ones.
+- Guerk tools are repaired with Guerk Ingots on the anvil instead of cobblestone; they stay as strong as stone tools.
+- Chests can hold Guerk Ingots, tools and armor wherever they can hold the iron ones, with the same odds.
+- Thaumcraft: the Infernal Furnace gives bonus Guerk Nuggets for Guerk Ore, as for iron.
+- ProjectE: Guerk Ingot, Guerk Dust and Guerk Ore are worth 256 EMC, like iron.
 
 ## 1.3.0-1.7.10 (2026-12-05)
 

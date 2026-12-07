@@ -13,6 +13,7 @@ import net.guerkhd.gastrolithicguerk.event.ModEvents;
 import net.guerkhd.gastrolithicguerk.item.ModItems;
 import net.guerkhd.gastrolithicguerk.item.ModRecipes;
 import net.guerkhd.gastrolithicguerk.proxy.CommonProxy;
+import net.guerkhd.gastrolithicguerk.world.GuerkLoot;
 import net.guerkhd.gastrolithicguerk.world.GuerkOreGenerator;
 import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
@@ -58,6 +59,7 @@ public class GastrolithicGuerk
     public void init(FMLInitializationEvent event)
     {
         ModRecipes.register();
+        GuerkLoot.register();
         ModCompat.init();
         GameRegistry.registerWorldGenerator(new GuerkOreGenerator(), 0);
 
