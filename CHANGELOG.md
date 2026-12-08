@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.5-1.7.10 (2026-12-08)
+
+- Guerk Block and Guerk Ore are as hard and blast resistant as the gold block and gold ore (3 / 6 and 3 / 3, was
+  6 / 6). The Guerk Block sounds like metal and is magenta on maps.
+
 ## 1.4.4-1.7.10 (2026-12-08)
 
 - Food Leech and Tinkers' Hungry only work in melee, no longer with arrows, thorns or Killer Queen's explosions.

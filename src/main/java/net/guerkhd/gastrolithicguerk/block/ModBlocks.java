@@ -4,6 +4,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import net.guerkhd.gastrolithicguerk.effect.ModEffects;
 import net.guerkhd.gastrolithicguerk.food.FoodProperties;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.MapColor;
+import net.minecraft.block.material.Material;
 import net.minecraft.potion.Potion;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -14,9 +16,13 @@ public class ModBlocks
 
     public static void register()
     {
-        GUERK_BLOCK = registerBlock("guerk_block", new ModBlock("guerk_block", 6f, 1, Foods.GUERK_BLOCK));
+        // Hardness and blast resistance like gold: block 3 / 6, ore 3 / 3. setHardness(f) also sets the resistance to f,
+        // setResistance(x) to 3/5 x, so vanilla's 10 for the gold block gives 6.
+        GUERK_BLOCK = registerBlock("guerk_block", new ModBlock("guerk_block", Material.iron, MapColor.magentaColor, 1, Foods.GUERK_BLOCK)
+                .setHardness(3f).setResistance(10f).setStepSound(Block.soundTypeMetal));
         // Like the metal ores in 1.7.10 (iron, gold, copper, ...) the ore drops itself; crushers turn it into Guerk Dust.
-        GUERK_ORE = registerBlock("guerk_ore", new ModBlock("guerk_ore", 6f, 1, Foods.GUERK_ORE));
+        GUERK_ORE = registerBlock("guerk_ore", new ModBlock("guerk_ore", Material.rock, MapColor.stoneColor, 1, Foods.GUERK_ORE)
+                .setHardness(3f));
 
         // 1.19 forge tags -> ore dictionary
         OreDictionary.registerOre("blockGuerk", GUERK_BLOCK);
