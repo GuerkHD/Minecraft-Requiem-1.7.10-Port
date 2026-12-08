@@ -13,16 +13,6 @@ public class BombEffect extends MobEffect
         super(mobEffectCategory, color);
     }
 
-    @Override
-    public void applyEffectTick(LivingEntity plivingEntity, int pAmplifier)
-    {
-        if(!plivingEntity.level.isClientSide())
-        {
-            //Nothing to see here
-        }
-        super.applyEffectTick(plivingEntity, pAmplifier);
-    }
-
     /** The target remembers who placed the bomb (in getPersistentData, saved with the entity). */
     private static final String BOMBER = "minecraftrequiem_bomber";
 
@@ -42,11 +32,5 @@ public class BombEffect extends MobEffect
     {
         target.removeEffect(ModEffects.BOMB.get());
         target.getPersistentData().remove(BOMBER);
-    }
-
-    @Override
-    public boolean isDurationEffectTick(int pDuration, int pAmplifier)
-    {
-        return true;
     }
 }

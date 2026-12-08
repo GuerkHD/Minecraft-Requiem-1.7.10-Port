@@ -14,11 +14,10 @@ public class GreenDayEffect extends MobEffect
     }
 
     @Override
-    public void applyEffectTick(LivingEntity plivingEntity, int pAmplifier)
+    public void applyEffectTick(LivingEntity entity, int amplifier)
     {
-        if(!plivingEntity.level.isClientSide())
+        if(!entity.level.isClientSide())
         {
-            LivingEntity entity = plivingEntity; int amplifier = pAmplifier;
             // Poison one level weaker than the mold, renewed while it lasts.
             MobEffectInstance poison = entity.getEffect(MobEffects.POISON);
             if(amplifier > 0)
@@ -31,11 +30,11 @@ public class GreenDayEffect extends MobEffect
                 entity.removeEffect(MobEffects.POISON);
             }
         }
-        super.applyEffectTick(plivingEntity, pAmplifier);
+        super.applyEffectTick(entity, amplifier);
     }
 
     @Override
-    public boolean isDurationEffectTick(int pDuration, int pAmplifier)
+    public boolean isDurationEffectTick(int duration, int amplifier)
     {
         return true;
     }

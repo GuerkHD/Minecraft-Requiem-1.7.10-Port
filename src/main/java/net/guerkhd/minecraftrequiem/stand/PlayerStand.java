@@ -18,16 +18,6 @@ public class PlayerStand
     private int standID;
     private boolean bomb;
     private double maxY;
-    //ID 0 = The World
-    //ID 1 = D4C
-    //ID 2 = Magician's Red
-    //ID 3 = C-Moon
-    //ID 4 = Weather Report
-    //ID 5 = Echoes Act 3
-    //ID 6 = Highway to Hell
-    //ID 7 = Killer Queen
-    //ID 8 = King Crimson
-    //ID 9 = Green Day
 
     /** The summoned stand. Not saved; it gets respawned when missing. */
     @Nullable private StandEntity standEntity;

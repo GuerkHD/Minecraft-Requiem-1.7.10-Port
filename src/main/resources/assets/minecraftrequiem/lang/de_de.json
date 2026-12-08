@@ -94,5 +94,6 @@
   "config.minecraftrequiem.onlyStandUsersSeeStands": "Stand-Sichtbarkeit",
   "config.minecraftrequiem.onlyStandUsersSeeStands.tooltip": "Ob nur Stand-Nutzer Stands sehen können\n(Die Einstellung des Servers hat Priorität)",
   "config.minecraftrequiem.standOpacity": "Transparenz",
-  "config.minecraftrequiem.standOpacity.tooltip": "Wie transparent Stands sein sollen\n(1.0 = undurchsichtig)"
+  "config.minecraftrequiem.standOpacity.tooltip": "Wie transparent Stands sein sollen\n(1.0 = undurchsichtig)",
+  "config.minecraftrequiem.serverControlled": "Legt der Server fest, auf dem du spielst."
 }

@@ -61,20 +61,30 @@ public class ConfigScreen extends Screen
                 Component tooltip = Component.translatable(KEY + name + ".tooltip");
                 addRenderableWidget(new Button(width / 2 - 155, 50 + i * 24, 310, 20, Component.translatable(KEY + name),
                         button -> minecraft.setScreen(new ConfigScreen(this, name)),
-                        (button, poseStack, mouseX, mouseY) -> renderTooltip(poseStack, font.split(tooltip, 200), mouseX, mouseY)));
+                        (button, poseStack, mouseX, mouseY) -> renderTooltip(poseStack, font.split(tooltip, 200), mouseX, mouseY)))
+                        .active = !serverControlled() || name.equals(MinecraftRequiemCommonConfig.STANDS);
             }
         }
         else
         {
             list = new OptionsList(minecraft, width, height, 32, height - 32, 25);
-            for(OptionInstance<?> option : options(category)) list.addBig(option);
+            for(OptionInstance<?> option : options(category, serverControlled())) list.addBig(option);
             addWidget(list);
         }
 
         addRenderableWidget(new Button(width / 2 - 100, height - 27, 200, 20, CommonComponents.GUI_DONE, button -> onClose()));
     }
 
-    private static OptionInstance<?>[] options(String category)
+    /**
+     * On someone else's server its values apply, not the ones in the local file; only the client settings stay editable.
+     * Hosting a LAN game keeps the own server.
+     */
+    private boolean serverControlled()
+    {
+        return minecraft.level != null && minecraft.getSingleplayerServer() == null;
+    }
+
+    private static OptionInstance<?>[] options(String category, boolean serverControlled)
     {
         return switch(category)
         {
@@ -92,14 +102,19 @@ public class ConfigScreen extends Screen
             case MinecraftRequiemCommonConfig.KILLER_QUEEN -> new OptionInstance<?>[] {
                     blockDamageOption("firstBombBlockDamage", MinecraftRequiemCommonConfig.BOMB_DESTRUCTION),
                     blockDamageOption("secondBombBlockDamage", MinecraftRequiemCommonConfig.HEART_ATTACK_DESTRUCTION)};
-            default -> new OptionInstance<?>[] {
-                    OptionInstance.createBoolean(KEY + "onlyStandUsersSeeStands", tooltip("onlyStandUsersSeeStands"),
-                            MinecraftRequiemCommonConfig.ONLY_STAND_USERS_SEE_STANDS.get(), MinecraftRequiemCommonConfig.ONLY_STAND_USERS_SEE_STANDS::set),
-                    // In tenths, so the slider moves in steps of 0.1.
-                    new OptionInstance<>(KEY + "standOpacity", tooltip("standOpacity"),
-                            (caption, tenths) -> Options.genericValueLabel(caption, Component.literal(String.valueOf(tenths / 10.0))),
-                            new OptionInstance.IntRange(1, 10), (int) Math.round(MinecraftRequiemClientConfig.STAND_OPACITY.get() * 10),
-                            tenths -> MinecraftRequiemClientConfig.STAND_OPACITY.set(tenths / 10.0))};
+            default ->
+            {
+                // In tenths, so the slider moves in steps of 0.1.
+                OptionInstance<?> opacity = new OptionInstance<>(KEY + "standOpacity", tooltip("standOpacity"),
+                        (caption, tenths) -> Options.genericValueLabel(caption, Component.literal(String.valueOf(tenths / 10.0))),
+                        new OptionInstance.IntRange(1, 10), (int) Math.round(MinecraftRequiemClientConfig.STAND_OPACITY.get() * 10),
+                        tenths -> MinecraftRequiemClientConfig.STAND_OPACITY.set(tenths / 10.0));
+                if(serverControlled) yield new OptionInstance<?>[] {opacity};
+                yield new OptionInstance<?>[] {
+                        OptionInstance.createBoolean(KEY + "onlyStandUsersSeeStands", tooltip("onlyStandUsersSeeStands"),
+                                MinecraftRequiemCommonConfig.ONLY_STAND_USERS_SEE_STANDS.get(), MinecraftRequiemCommonConfig.ONLY_STAND_USERS_SEE_STANDS::set),
+                        opacity};
+            }
         };
     }
 
@@ -131,6 +146,8 @@ public class ConfigScreen extends Screen
         renderBackground(poseStack);
         if(list != null) list.render(poseStack, mouseX, mouseY, partialTick);
         drawCenteredString(poseStack, font, title, width / 2, 15, 0xFFFFFF);
+        if(category == null && serverControlled())
+            drawCenteredString(poseStack, font, Component.translatable(KEY + "serverControlled"), width / 2, 128, 0xA0A0A0);
         super.render(poseStack, mouseX, mouseY, partialTick);
 
         if(list != null)

@@ -10,8 +10,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 /**
@@ -167,6 +169,14 @@ public class StandManager
             stand.getStandEntity().discard();
             stand.setStandEntity(null);
         }
+    }
+
+    /** Renews an effect only when it is missing, weaker or half over: each renewal sends a packet to a player. */
+    public static void keepEffect(LivingEntity entity, MobEffect effect, int duration, int amplifier, boolean showIcon)
+    {
+        MobEffectInstance current = entity.getEffect(effect);
+        if(current == null || current.getAmplifier() < amplifier || current.getDuration() <= duration / 2)
+            entity.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, showIcon));
     }
 
     public static void playSound(Level level, ServerPlayer player, SoundEvent sound, float volume)

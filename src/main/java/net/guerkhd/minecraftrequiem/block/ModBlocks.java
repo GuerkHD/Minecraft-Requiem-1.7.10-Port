@@ -13,12 +13,15 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MaterialColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -31,50 +34,43 @@ public class ModBlocks
             () -> new Block(BlockBehaviour
                     .Properties.of(Material.STONE)
                     .strength(6f)
-                    .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB);
+                    .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.GUERK_BLOCK);
 
     public static final RegistryObject<Block> GUERK_ORE = registerBlock("guerk_ore",
             () -> new DropExperienceBlock(BlockBehaviour
                     .Properties.of(Material.STONE)
                     .strength(6f)
                     .requiresCorrectToolForDrops(),
-                    UniformInt.of(1, 3)), ModCreativeModeTab.MINECRAFTREQUIEM_TAB);
+                    UniformInt.of(1, 3)), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.GUERK_ORE);
     public static final RegistryObject<Block> DEEPSLATE_GUERK_ORE = registerBlock("deepslate_guerk_ore",
             () -> new DropExperienceBlock(BlockBehaviour
-                    .Properties.of(Material.STONE)
+                    .Properties.of(Material.STONE, MaterialColor.DEEPSLATE)
                     .strength(6f)
+                    .sound(SoundType.DEEPSLATE)
                     .requiresCorrectToolForDrops(),
-                    UniformInt.of(1, 3)), ModCreativeModeTab.MINECRAFTREQUIEM_TAB);
+                    UniformInt.of(1, 3)), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.DEEPSLATE_GUERK_ORE);
 
 
     public static final RegistryObject<Block> EDIBLE_GOLD_BLOCK = registerBlock("edible_gold_block",
             () -> new Block(BlockBehaviour
                     .Properties.of(Material.STONE)
                     .strength(6f)
-                    .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB);
+                    .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.EDIBLE_GOLD_BLOCK);
     public static final RegistryObject<Block> GOLD_INFUSED_OBSIDIAN = registerBlock("gold_infused_obsidian",
             () -> new Block(BlockBehaviour
                     .Properties.of(Material.STONE)
                     .strength(30f)
-                    .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB);
+                    .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, null);
 
-    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block, CreativeModeTab tab)
+    /** The block and its item; with food, the item can be eaten. */
+    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block, CreativeModeTab tab,
+            @Nullable FoodProperties food)
     {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
-        registerBlockItem(name, toReturn, tab);
+        Item.Properties properties = new Item.Properties().tab(tab);
+        if(food != null) properties.food(food);
+        ModItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), properties));
         return toReturn;
-    }
-
-    private static <T extends Block> RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block, CreativeModeTab tab)
-    {
-        Item.Properties edible = new Item.Properties();
-
-        if(name.equals("guerk_block")) edible.food(Foods.GUERK_BLOCK);
-        if(name.equals("guerk_ore")) edible.food(Foods.GUERK_ORE);
-        if(name.equals("deepslate_guerk_ore")) edible.food(Foods.DEEPSLATE_GUERK_ORE);
-        if(name.equals("edible_gold_block")) edible.food(Foods.EDIBLE_GOLD_BLOCK);
-
-        return ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), edible.tab(tab)));
     }
 
     public static class Foods

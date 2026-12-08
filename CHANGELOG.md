@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.4-1.19.2 (2026-12-08)
+
+- Highway to Hell: its user causes the damage passed on. Players the server protects (PvP off, same team) are skipped
+  and no longer glow, and mobs killed this way count as the user's kills.
+- Food Leech only works in melee, no longer with arrows, thorns or Killer Queen's explosions.
+- Three Freeze stops its target with its own speed modifier instead of giving Slowness every tick. Glowing, Three Freeze
+  and the bomb are no longer renewed every tick.
+- On someone else's server, the config screen locks the settings the server decides.
+- Deepslate Guerk Ore sounds like deepslate and has its map color.
+- README: installation, configuration and building.
+
 ## 1.3.3-1.19.2 (2026-12-07)
 
 - Sheer Heart Attack drops to the ground instead of hovering where it was placed, and is no longer saved with the

@@ -113,7 +113,7 @@ public class ModEvents
         if(!entity.getLevel().isClientSide())
         {
             // Tinkers' tools with Guerk parts do this in their Hungry modifier.
-            if(source instanceof LivingEntity attacker && ModItems.hasFoodLeech(attacker.getMainHandItem()))
+            if(source instanceof LivingEntity attacker && isMelee(event.getSource()) && ModItems.hasFoodLeech(attacker.getMainHandItem()))
             {
                 foodLeech(attacker, entity, ModItems.GUERK_FOOD_LEECH);
             }
@@ -165,7 +165,7 @@ public class ModEvents
 
         for(Player player : entity.getLevel().getEntitiesOfClass(Player.class, entity.getBoundingBox().inflate(50)))
         {
-            if(getBomb(player) && BombEffect.isBombOf(entity, player)) entity.addEffect(new MobEffectInstance(ModEffects.BOMB.get(), 20, 0, false, false, true));
+            if(getBomb(player) && BombEffect.isBombOf(entity, player)) StandManager.keepEffect(entity, ModEffects.BOMB.get(), 20, 0, true);
         }
     }
 
@@ -193,7 +193,8 @@ public class ModEvents
         if(entity instanceof Player player && getStandType(player) == StandType.HIGHWAY_TO_HELL && standIsActive(player))
         {
             LivingEntity closest = ModTickEvents.getClosest(player, 20);
-            if(closest != null) closest.hurt(DamageSource.MAGIC, amount);
+            // The user is the cause: vanilla checks PvP and teams, and kills count for the user.
+            if(closest != null) closest.hurt(DamageSource.indirectMagic(player, player), amount);
         }
     }
 
@@ -224,6 +225,12 @@ public class ModEvents
             player.removeEffect(ModEffects.EPITAPH.get());
             StandManager.playSound(target.getLevel(), player, ModSounds.KING_CRIMSON.get(), 1f);
         }
+    }
+
+    /** Vanilla's melee hits: playerAttack (sweeps included) and mobAttack. Not arrows, thorns, explosions or magic. */
+    private static boolean isMelee(DamageSource source)
+    {
+        return "player".equals(source.getMsgId()) || "mob".equals(source.getMsgId());
     }
 
     /**

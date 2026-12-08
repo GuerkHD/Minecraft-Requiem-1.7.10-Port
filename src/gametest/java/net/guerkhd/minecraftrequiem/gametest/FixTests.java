@@ -17,9 +17,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BedBlock;
@@ -29,7 +32,9 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -305,6 +310,56 @@ public class FixTests
         report("hth_hits_user", "diamond sword on the user: " + taken[0] + " damage (expected 7), ordinary damage: " + generic[0]
                 + ", sword worn: " + (sword.getDamageValue() > 0));
         check(helper, taken[0] == 7f && generic[0] && sword.getDamageValue() > 0, "wrong hit");
+        helper.succeed();
+    }
+
+    // The damage Highway to Hell passes on has its user as the cause: vanilla checks PvP and teams, and kills count.
+    @GameTest(template = "empty")
+    public static void hth_reflect_credits_user(GameTestHelper helper)
+    {
+        FakePlayer user = standUser(helper, "requiem_hth_cause", StandType.HIGHWAY_TO_HELL, 1.5);
+        Pig pig = helper.spawn(EntityType.PIG, new Vec3(3.5, 2, 1.5));
+        pig.setNoAi(true);
+        MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(user, DamageSource.GENERIC, 4f));
+        report("hth_reflect_credits_user", "the pig was last hurt by " + pig.getLastHurtByMob());
+        check(helper, pig.getLastHurtByMob() == user, "the damage passed on has no cause");
+        helper.succeed();
+    }
+
+    // Food Leech only works in melee: not with thorns, explosions or Highway to Hell.
+    @GameTest(template = "empty")
+    public static void food_leech_only_melee(GameTestHelper helper)
+    {
+        FakePlayer user = player(helper, "requiem_leech");
+        user.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.GUERK_SWORD.get()));
+        Pig pig = helper.spawn(EntityType.PIG, new Vec3(2.5, 2, 2.5));
+        pig.setNoAi(true);
+        StringBuilder gained = new StringBuilder();
+        boolean ok = true;
+        for(DamageSource source : new DamageSource[] {DamageSource.playerAttack(user), DamageSource.thorns(user),
+                DamageSource.explosion(user), DamageSource.indirectMagic(user, user)})
+        {
+            user.getFoodData().setFoodLevel(10);
+            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(pig, source, 1f));
+            int food = user.getFoodData().getFoodLevel() - 10;
+            gained.append(source.getMsgId()).append(' ').append(food).append("  ");
+            ok &= food == (source.getMsgId().equals("player") ? ModItems.GUERK_FOOD_LEECH : 0);
+        }
+        report("food_leech_only_melee", "food gained: " + gained);
+        check(helper, ok, "Food Leech outside melee: " + gained);
+        helper.succeed();
+    }
+
+    // Three Freeze stops its target with its own speed modifier, without Slowness.
+    @GameTest(template = "empty")
+    public static void three_freeze_stops(GameTestHelper helper)
+    {
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new Vec3(2.5, 2, 2.5));
+        zombie.addEffect(new MobEffectInstance(ModEffects.THREE_FREEZE.get(), 20, 0, false, false, true));
+        double speed = zombie.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        boolean slowness = zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        report("three_freeze_stops", "movement speed " + speed + ", Slowness: " + slowness);
+        check(helper, speed == 0 && !slowness, "Three Freeze doesn't stop the zombie on its own");
         helper.succeed();
     }
 }

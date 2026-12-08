@@ -101,7 +101,7 @@ public class ModTickEvents
                 entity -> entity != player && entity.hasEffect(ModEffects.THREE_FREEZE.get()));
         for(LivingEntity ent : list)
         {
-            ent.addEffect(new MobEffectInstance(ModEffects.THREE_FREEZE.get(), 20, 0, false, false, true));
+            StandManager.keepEffect(ent, ModEffects.THREE_FREEZE.get(), 20, 0, true);
         }
     }
 
@@ -113,17 +113,18 @@ public class ModTickEvents
         if(stand.getStandType() != StandType.HIGHWAY_TO_HELL || !stand.getStandActive()) return;
 
         LivingEntity closest = getClosest(player, 20);
-        if(closest != null) closest.addEffect(new MobEffectInstance(MobEffects.GLOWING, 10, 0, false, false));
+        if(closest != null) StandManager.keepEffect(closest, MobEffects.GLOWING, 10, 0, false);
     }
 
     /**
-     * The closest living entity around the user, ignoring the user, stands and Sheer Heart Attack: none of them can be
-     * hurt, so Highway to Hell's damage would be lost on them.
+     * The closest living entity around the user, ignoring the user, stands, Sheer Heart Attack and players the user may
+     * not hurt (PvP off, same team): none of them can be hurt, so Highway to Hell's damage would be lost on them.
      */
     static LivingEntity getClosest(LivingEntity user, double range)
     {
         List<LivingEntity> list = user.level.getEntitiesOfClass(LivingEntity.class, user.getBoundingBox().inflate(range),
-                entity -> entity != user && !ModEvents.isStand(entity) && !(entity instanceof SheerHeartAttack));
+                entity -> entity != user && !ModEvents.isStand(entity) && !(entity instanceof SheerHeartAttack)
+                        && !(entity instanceof Player target && user instanceof Player player && !target.canHarmPlayer(player)));
 
         LivingEntity closest = null;
         for(LivingEntity livingEntity : list)

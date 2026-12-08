@@ -3,6 +3,8 @@ package net.guerkhd.minecraftrequiem.effect;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -21,14 +23,15 @@ public class ModEffects
             () -> new BombEffect(MobEffectCategory.HARMFUL, 0));
     public static final RegistryObject<MobEffect> GREEN_DAY = MOB_EFFECTS.register("green_day",
             () -> new GreenDayEffect(MobEffectCategory.HARMFUL, 0x00AA00));
+    // Movement speed 0 (the attribute can't go lower). It used to give Slowness VII every tick, which does the same.
     public static final RegistryObject<MobEffect> THREE_FREEZE = MOB_EFFECTS.register("three_freeze",
-            () -> new ThreeFreezeEffect(MobEffectCategory.HARMFUL, 0));
+            () -> new MobEffect(MobEffectCategory.HARMFUL, 0) { }.addAttributeModifier(Attributes.MOVEMENT_SPEED,
+                    "0aaf8260-e21a-4dd4-b6c2-046f429978bb", -1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
     public static final RegistryObject<MobEffect> EPITAPH = MOB_EFFECTS.register("epitaph",
             () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0) { });
     // Harmful: it used to be registered as beneficial, which matters for mods that cure bad effects.
     public static final RegistryObject<MobEffect> CONSTIPATION = MOB_EFFECTS.register("constipation",
             () -> new MobEffect(MobEffectCategory.HARMFUL, 0) { });
-
 
     public static void register(IEventBus eventBus)
     {
