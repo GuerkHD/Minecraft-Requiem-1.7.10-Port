@@ -17,6 +17,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
@@ -38,7 +39,7 @@ public class ModEvents
         EntityLivingBase entity = event.entityLiving;
         Entity source = event.source.getEntity();
 
-        if(!entity.worldObj.isRemote && source instanceof EntityLivingBase)
+        if(!entity.worldObj.isRemote && source instanceof EntityLivingBase && isMelee(event.source))
         {
             ItemStack held = ((EntityLivingBase) source).getHeldItem();
             if(ModItems.hasFoodLeech(held) || TinkersCompat.hungry(entity.getRNG(), held))
@@ -46,6 +47,12 @@ public class ModEvents
                 foodLeech((EntityLivingBase) source, entity, ModItems.GUERK_FOOD_LEECH);
             }
         }
+    }
+
+    /** Vanilla's melee hits (Tinkers' weapons use the same names). Not arrows, thorns, explosions or magic. */
+    private static boolean isMelee(DamageSource source)
+    {
+        return "player".equals(source.damageType) || "mob".equals(source.damageType);
     }
 
     /**

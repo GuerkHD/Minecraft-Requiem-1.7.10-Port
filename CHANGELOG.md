@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4-1.7.10 (2026-12-08)
+
+- Food Leech and Tinkers' Hungry only work in melee, no longer with arrows, thorns or Killer Queen's explosions.
+
 ## 1.4.3-1.7.10 (2026-12-07)
 
 - Constipation that sets in during a meal no longer finishes it on the spot.
