@@ -106,7 +106,7 @@ public class ModTickEvents
             {
                 if(ent.isPotionActive(ModEffects.THREE_FREEZE))
                 {
-                    ent.addPotionEffect(new PotionEffect(ModEffects.THREE_FREEZE.id, 20, 0));
+                    StandManager.keepEffect(ent, ModEffects.THREE_FREEZE, 20, 0);
                 }
             }
         }
@@ -135,8 +135,8 @@ public class ModTickEvents
     }
 
     /**
-     * The closest living entity around the user, ignoring the user, stands and Sheer Heart Attack: none of them can be
-     * hurt, so Highway to Hell's damage would be lost on them.
+     * The closest living entity around the user, ignoring the user, stands, Sheer Heart Attack and players the user may
+     * not hurt (PvP off, same team): none of them can be hurt, so Highway to Hell's damage would be lost on them.
      */
     static EntityLivingBase getClosest(EntityLivingBase user, double range)
     {
@@ -146,6 +146,7 @@ public class ModTickEvents
         for(EntityLivingBase livingEntity : list)
         {
             if(livingEntity == user || ModEvents.isStand(livingEntity) || livingEntity instanceof EntitySheerHeartAttack) continue;
+            if(livingEntity instanceof EntityPlayer && user instanceof EntityPlayer && !((EntityPlayer) livingEntity).canAttackPlayer((EntityPlayer) user)) continue;
 
             if(closest == null || livingEntity.getDistanceSqToEntity(user) < closest.getDistanceSqToEntity(user))
             {

@@ -4,6 +4,7 @@ import net.guerkhd.minecraftrequiem.entity.EntityStand;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.networking.packet.StandFeedbackS2CPacket;
 import net.guerkhd.minecraftrequiem.sound.ModSounds;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
@@ -170,6 +171,14 @@ public class StandManager
             stand.getStandEntity().setDead();
             stand.setStandEntity(null);
         }
+    }
+
+    /** Renews an effect only when it is missing, weaker or half over: each renewal sends a packet to a player. */
+    public static void keepEffect(EntityLivingBase entity, Potion potion, int duration, int amplifier)
+    {
+        PotionEffect current = entity.getActivePotionEffect(potion);
+        if(current == null || current.getAmplifier() < amplifier || current.getDuration() <= duration / 2)
+            entity.addPotionEffect(new PotionEffect(potion.id, duration, amplifier));
     }
 
     public static void playSound(World level, EntityPlayerMP player, String sound, float volume)

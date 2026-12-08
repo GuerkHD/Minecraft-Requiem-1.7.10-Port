@@ -115,7 +115,7 @@ public class ModEvents
 
             for(EntityPlayer player : list)
             {
-                if(getBomb(player) && BombEffect.isBombOf(entity, player)) entity.addPotionEffect(new PotionEffect(ModEffects.BOMB.id, 20, 0));
+                if(getBomb(player) && BombEffect.isBombOf(entity, player)) StandManager.keepEffect(entity, ModEffects.BOMB, 20, 0);
             }
         }
     }
@@ -145,7 +145,8 @@ public class ModEvents
         if(entity instanceof EntityPlayer && getStandType((EntityPlayer) entity) == StandType.HIGHWAY_TO_HELL && standIsActive((EntityPlayer) entity))
         {
             EntityLivingBase closest = ModTickEvents.getClosest(entity, 20);
-            if(closest != null) closest.attackEntityFrom(DamageSource.magic, amount);
+            // The user is the cause: vanilla checks PvP and teams, and kills count for the user.
+            if(closest != null) closest.attackEntityFrom(DamageSource.causeIndirectMagicDamage(entity, entity), amount);
         }
     }
 

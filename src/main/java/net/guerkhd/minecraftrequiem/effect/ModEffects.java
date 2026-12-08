@@ -3,6 +3,7 @@ package net.guerkhd.minecraftrequiem.effect;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.potion.Potion;
 
 import java.lang.reflect.Field;
@@ -44,7 +45,9 @@ public class ModEffects
         TIME_STOP = add(new TimeStopEffect(id(MinecraftRequiemCommonConfig.TIME_STOP_ID, "time_stop"), true, NO_PARTICLES));
         BOMB = add(new BombEffect(id(MinecraftRequiemCommonConfig.BOMB_ID, "bomb"), true, NO_PARTICLES));
         GREEN_DAY = add(new GreenDayEffect(id(MinecraftRequiemCommonConfig.GREEN_DAY_ID, "green_day"), true, GREEN_DAY_PARTICLES));
-        THREE_FREEZE = add(new ThreeFreezeEffect(id(MinecraftRequiemCommonConfig.THREE_FREEZE_ID, "three_freeze"), true, NO_PARTICLES));
+        // Movement speed 0 (the attribute can't go lower). 1.19 gave Slowness VII every tick, which does the same.
+        THREE_FREEZE = add(new ModPotion(id(MinecraftRequiemCommonConfig.THREE_FREEZE_ID, "three_freeze"), true, NO_PARTICLES, "three_freeze"));
+        THREE_FREEZE.func_111184_a(SharedMonsterAttributes.movementSpeed, "0aaf8260-e21a-4dd4-b6c2-046f429978bb", -1.0, 2);
         // King Crimson's Epitaph: the next hit is skipped and its user lands behind the attacker (ModEvents.timeSkip).
         EPITAPH = add(new ModPotion(id(MinecraftRequiemCommonConfig.EPITAPH_ID, "epitaph"), false, NO_PARTICLES, "epitaph"));
         LEVITATION = add(new LevitationEffect(id(MinecraftRequiemCommonConfig.LEVITATION_ID, "levitation"), true, NO_PARTICLES));
