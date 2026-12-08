@@ -30,22 +30,24 @@ public class ModBlocks
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, MinecraftRequiem.MOD_ID);
 
+    // Hardness and blast resistance like gold: blocks 3 / 6, ore 3 / 3, deepslate ore 4.5 / 3.
     public static final RegistryObject<Block> GUERK_BLOCK = registerBlock("guerk_block",
             () -> new Block(BlockBehaviour
-                    .Properties.of(Material.STONE)
-                    .strength(6f)
+                    .Properties.of(Material.METAL, MaterialColor.COLOR_MAGENTA)
+                    .strength(3f, 6f)
+                    .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.GUERK_BLOCK);
 
     public static final RegistryObject<Block> GUERK_ORE = registerBlock("guerk_ore",
             () -> new DropExperienceBlock(BlockBehaviour
                     .Properties.of(Material.STONE)
-                    .strength(6f)
+                    .strength(3f)
                     .requiresCorrectToolForDrops(),
                     UniformInt.of(1, 3)), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.GUERK_ORE);
     public static final RegistryObject<Block> DEEPSLATE_GUERK_ORE = registerBlock("deepslate_guerk_ore",
             () -> new DropExperienceBlock(BlockBehaviour
                     .Properties.of(Material.STONE, MaterialColor.DEEPSLATE)
-                    .strength(6f)
+                    .strength(4.5f, 3f)
                     .sound(SoundType.DEEPSLATE)
                     .requiresCorrectToolForDrops(),
                     UniformInt.of(1, 3)), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.DEEPSLATE_GUERK_ORE);
@@ -53,13 +55,15 @@ public class ModBlocks
 
     public static final RegistryObject<Block> EDIBLE_GOLD_BLOCK = registerBlock("edible_gold_block",
             () -> new Block(BlockBehaviour
-                    .Properties.of(Material.STONE)
-                    .strength(6f)
+                    .Properties.of(Material.METAL, MaterialColor.GOLD)
+                    .strength(3f, 6f)
+                    .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, Foods.EDIBLE_GOLD_BLOCK);
+    // Softer than obsidian, but just as blast resistant.
     public static final RegistryObject<Block> GOLD_INFUSED_OBSIDIAN = registerBlock("gold_infused_obsidian",
             () -> new Block(BlockBehaviour
                     .Properties.of(Material.STONE)
-                    .strength(30f)
+                    .strength(30f, 1200f)
                     .requiresCorrectToolForDrops()), ModCreativeModeTab.MINECRAFTREQUIEM_TAB, null);
 
     /** The block and its item; with food, the item can be eaten. */

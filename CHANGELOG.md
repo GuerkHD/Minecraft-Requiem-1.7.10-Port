@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.5-1.19.2 (2026-12-08)
+
+- Guerk Block, Edible Gold Block, Guerk Ore and Deepslate Guerk Ore are as hard and blast resistant as their gold
+  counterparts (3 / 6, 3 / 3 and 4.5 / 3, was 6 / 6). Both blocks sound like metal; on maps the Guerk Block is magenta
+  and the Edible Gold Block gold.
+- Gold Infused Obsidian resists explosions like obsidian (1200, was 30).
+
 ## 1.3.4-1.19.2 (2026-12-08)
 
 - Highway to Hell: its user causes the damage passed on. Players the server protects (PvP off, same team) are skipped

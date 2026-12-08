@@ -9,11 +9,11 @@ These both tie in together, because the stands use food and hunger as their main
 
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding in general. Don't take it too seriously.
 
-**Minecraft 1.19.2 · Forge 43.3.0 · version 1.3.4.** What changed is in [CHANGELOG.md](CHANGELOG.md).
+**Minecraft 1.19.2 · Forge 43.3.0 · version 1.3.5.** What changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
-Put `minecraftrequiem-1.3.4-1.19.2.jar` into the `mods` folder of every client and of the server.
+Put `minecraftrequiem-1.3.5-1.19.2.jar` into the `mods` folder of every client and of the server.
 
 ## Configuration
 
