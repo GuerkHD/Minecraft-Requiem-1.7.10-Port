@@ -18,24 +18,24 @@ public class GreenDayEffect extends ModPotion
     }
 
     @Override
-    public void livingTick(EntityLivingBase plivingEntity, int pAmplifier)
+    public void livingTick(EntityLivingBase entity, int amplifier)
     {
-        if(!plivingEntity.worldObj.isRemote)
+        if(!entity.worldObj.isRemote)
         {
-            PotionEffect poison = plivingEntity.getActivePotionEffect(Potion.poison);
+            PotionEffect poison = entity.getActivePotionEffect(Potion.poison);
 
-            if(pAmplifier > 0)
+            if(amplifier > 0)
             {
                 // Also renew right away when going deeper, not only after the weaker poison ran out (1.19).
-                if(poison == null || poison.getAmplifier() < pAmplifier - 1)
+                if(poison == null || poison.getAmplifier() < amplifier - 1)
                 {
-                    plivingEntity.addPotionEffect(new PotionEffect(Potion.poison.id, POISON_DURATION, pAmplifier - 1));
+                    entity.addPotionEffect(new PotionEffect(Potion.poison.id, POISON_DURATION, amplifier - 1));
                 }
             }
             // Back up: end Green Day's poison, but not a longer one from somewhere else (1.19 removed any poison).
             else if(poison != null && poison.getDuration() <= POISON_DURATION)
             {
-                plivingEntity.removePotionEffect(Potion.poison.id);
+                entity.removePotionEffect(Potion.poison.id);
             }
         }
     }

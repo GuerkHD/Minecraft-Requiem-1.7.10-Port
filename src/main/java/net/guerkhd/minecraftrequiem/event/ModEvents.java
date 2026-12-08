@@ -100,7 +100,7 @@ public class ModEvents
 
         if(!entity.worldObj.isRemote)
         {
-            if(source instanceof EntityLivingBase)
+            if(source instanceof EntityLivingBase && isMelee(event.source))
             {
                 ItemStack held = ((EntityLivingBase) source).getHeldItem();
                 if(ModItems.hasFoodLeech(held) || TinkersCompat.hungry(entity.getRNG(), held))
@@ -129,6 +129,12 @@ public class ModEvents
         }
 
         if(!entity.worldObj.isRemote) refreshBomb(entity);
+    }
+
+    /** Vanilla's melee hits (Tinkers' weapons use the same names). Not arrows, thorns, explosions or magic. */
+    private static boolean isMelee(DamageSource source)
+    {
+        return "player".equals(source.damageType) || "mob".equals(source.damageType);
     }
 
     /**
@@ -192,7 +198,7 @@ public class ModEvents
 
             for(EntityPlayer player : list)
             {
-                if(getBomb(player) && BombEffect.isBombOf(entity, player)) entity.addPotionEffect(new PotionEffect(ModEffects.BOMB.id, 20, 0));
+                if(getBomb(player) && BombEffect.isBombOf(entity, player)) StandManager.keepEffect(entity, ModEffects.BOMB, 20, 0);
             }
         }
     }
@@ -222,7 +228,8 @@ public class ModEvents
         if(entity instanceof EntityPlayer && getStandType((EntityPlayer) entity) == StandType.HIGHWAY_TO_HELL && standIsActive((EntityPlayer) entity))
         {
             EntityLivingBase closest = ModTickEvents.getClosest(entity, 20);
-            if(closest != null) closest.attackEntityFrom(DamageSource.magic, amount);
+            // The user is the cause: vanilla checks PvP and teams, and kills count for the user.
+            if(closest != null) closest.attackEntityFrom(DamageSource.causeIndirectMagicDamage(entity, entity), amount);
         }
     }
 

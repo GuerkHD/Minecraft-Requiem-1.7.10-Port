@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.3-1.7.10 (2026-12-08)
+
+- Highway to Hell: its user causes the damage passed on. Players the server protects (PvP off, same team) are skipped
+  and no longer marked, and mobs killed this way count as the user's kills.
+- Food Leech and Tinkers' Hungry only work in melee, no longer with arrows, thorns or Killer Queen's explosions.
+- Three Freeze stops its target with its own speed modifier instead of giving Slowness every tick. Three Freeze and
+  the bomb are no longer renewed every tick.
+
 ## 1.4.2-1.7.10 (2026-12-07)
 
 - The World no longer teleports into walls and ceilings: it lands on the free block in front of the one looked at,
