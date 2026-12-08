@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4-1.7.10 (2026-12-08)
+
+- Gold Infused Obsidian resists explosions like obsidian (1200, was 30).
+
 ## 1.2.3-1.7.10 (2026-12-08)
 
 - Highway to Hell: its user causes the damage passed on. Players the server protects (PvP off, same team) are skipped

@@ -10,7 +10,8 @@ public class ModBlocks
 
     public static void register()
     {
-        GOLD_INFUSED_OBSIDIAN = new ModBlock("gold_infused_obsidian", 30f, 3);
+        // Softer than obsidian, but just as blast resistant: setResistance(x) gives 3/5 x, so 2000 gives 1200.
+        GOLD_INFUSED_OBSIDIAN = new ModBlock("gold_infused_obsidian", 30f, 3).setResistance(2000f);
         GameRegistry.registerBlock(GOLD_INFUSED_OBSIDIAN, "gold_infused_obsidian");
     }
 }
