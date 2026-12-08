@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.4-1.7.10 (2026-12-08)
+
+- Guerk Block and Guerk Ore are as hard and blast resistant as the gold block and gold ore (3 / 6 and 3 / 3, was
+  6 / 6). The Guerk Block sounds like metal and is magenta on maps.
+- Gold Infused Obsidian resists explosions like obsidian (1200, was 30).
+
 ## 1.4.3-1.7.10 (2026-12-08)
 
 - Highway to Hell: its user causes the damage passed on. Players the server protects (PvP off, same team) are skipped
