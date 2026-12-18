@@ -2,6 +2,7 @@ name: Releases
 
 # Every notes/<tag>.md that has no release yet becomes one, with <tag>.jar attached.
 # A notes file starts with "title: ..." and "commit: <full hash>", then a blank line and the release text.
+# Releases without a notes file are deleted with their tag: older versions are only in this branch.
 on:
   push:
     branches: [claude/releases]
@@ -26,4 +27,12 @@ jobs:
             commit=$(sed -n 's/^commit: //p' "$notes" | head -1)
             tail -n +4 "$notes" > body.md
             gh release create "$tag" "$tag.jar" --target "$commit" --title "$title" --notes-file body.md
+          done
+      - name: Delete outdated releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for tag in $(gh api "repos/$GH_REPO/releases" --paginate --jq '.[].tag_name'); do
+            if [ ! -f "notes/$tag.md" ]; then gh release delete "$tag" --yes --cleanup-tag; fi
           done

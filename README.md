@@ -9,7 +9,7 @@ server. What changed is in each mod's CHANGELOG.md.
 
 ## Latest versions
 
-Each is also a [GitHub release](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases). A push to this branch turns every file in `notes/` that has no release yet into one, with the jar of the same name attached.
+Each is also a [GitHub release](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases). Only the newest version of each mod is a release; older ones are only here. A push to this branch turns every file in `notes/` that has no release yet into one, with the jar of the same name attached, and deletes the releases and tags whose notes file is gone.
 
 | Mod | Minecraft | Version | Download | Built from |
 |---|---|---|---|---|
