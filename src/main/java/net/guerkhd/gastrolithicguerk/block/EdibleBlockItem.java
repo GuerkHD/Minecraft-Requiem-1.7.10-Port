@@ -1,11 +1,16 @@
 package net.guerkhd.gastrolithicguerk.block;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.gastrolithicguerk.food.FoodProperties;
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 /**
@@ -16,10 +21,40 @@ public class EdibleBlockItem extends ItemBlock
 {
     private final FoodProperties food;
 
+    /**
+     * The eating crumbs are drawn from the item atlas, where the block's own icon would show some random item.
+     * So the block texture is in textures/items as well.
+     */
+    @SideOnly(Side.CLIENT)
+    private IIcon crumbIcon;
+
+    /**
+     * Item atlas (TextureStitchEvent). A block item's own registerIcons only ever gets the block atlas.
+     */
+    @SideOnly(Side.CLIENT)
+    public static void registerCrumbIcons(IIconRegister itemAtlas)
+    {
+        for(Object item : Item.itemRegistry)
+        {
+            if(item instanceof EdibleBlockItem && ((EdibleBlockItem) item).food != null)
+            {
+                EdibleBlockItem edible = (EdibleBlockItem) item;
+                edible.crumbIcon = itemAtlas.registerIcon(Block.blockRegistry.getNameForObject(edible.field_150939_a));
+            }
+        }
+    }
+
     public EdibleBlockItem(Block block)
     {
         super(block);
         this.food = block instanceof ModBlock ? ((ModBlock) block).getFood() : null;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int damage)
+    {
+        return crumbIcon != null ? crumbIcon : super.getIconFromDamage(damage);
     }
 
     @Override

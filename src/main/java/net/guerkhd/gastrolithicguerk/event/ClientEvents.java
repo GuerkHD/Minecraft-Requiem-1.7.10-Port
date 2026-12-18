@@ -5,6 +5,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.gastrolithicguerk.GastrolithicGuerk;
+import net.guerkhd.gastrolithicguerk.block.EdibleBlockItem;
 import net.guerkhd.gastrolithicguerk.compat.TinkersCompat;
 import net.guerkhd.gastrolithicguerk.config.GastrolithicGuerkConfig;
 import net.guerkhd.gastrolithicguerk.item.ModItems;
@@ -34,6 +35,8 @@ public class ClientEvents
     {
         // Block texture atlas: textures for the molten Guerk fluid (Tinkers' Construct).
         if(event.map.getTextureType() == 0) TinkersCompat.registerFluidIcons(event.map);
+        // Item texture atlas: crumbs for eating Guerk Ore and Guerk Blocks.
+        else if(event.map.getTextureType() == 1) EdibleBlockItem.registerCrumbIcons(event.map);
     }
 
     @SubscribeEvent
