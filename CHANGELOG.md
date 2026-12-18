@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6-1.7.10 (2026-12-18)
+
+- Eating Guerk Ore or a Guerk Block shows crumbs of the block instead of random item textures.
+
 ## 1.4.5-1.7.10 (2026-12-18)
 
 - New logo in the mod list: the Requiem Arrow in Guerk purple.

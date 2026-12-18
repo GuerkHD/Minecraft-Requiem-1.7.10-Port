@@ -6,6 +6,7 @@ import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.guerkhd.minecraftrequiem.block.EdibleBlockItem;
 import net.guerkhd.minecraftrequiem.client.ClientStandData;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.client.StandHudOverlay;
@@ -79,6 +80,8 @@ public class ClientEvents
         {
             // Block texture atlas: textures for the molten Guerk fluid (Tinkers' Construct).
             if(event.map.getTextureType() == 0) TinkersCompat.registerFluidIcons(event.map);
+            // Item texture atlas: crumbs for eating Guerk Ore and Guerk Blocks.
+            else if(event.map.getTextureType() == 1) EdibleBlockItem.registerCrumbIcons(event.map);
         }
 
         @SubscribeEvent
