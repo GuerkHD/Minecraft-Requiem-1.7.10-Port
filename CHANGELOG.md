@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.6-1.19.2 (2026-12-18)
+
+- Tinkers' Construct: Hungry is light purple like in 1.7.10, and the material name Guerk has the color of its ingots.
+
 ## 1.3.5-1.19.2 (2026-12-08)
 
 - Guerk Block, Edible Gold Block, Guerk Ore and Deepslate Guerk Ore are as hard and blast resistant as their gold
