@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.5-1.7.10 (2026-12-18)
+
+- New logo in the mod list: the Requiem Arrow in Guerk purple.
+
 ## 1.4.4-1.7.10 (2026-12-08)
 
 - Guerk Block and Guerk Ore are as hard and blast resistant as the gold block and gold ore (3 / 6 and 3 / 3, was
