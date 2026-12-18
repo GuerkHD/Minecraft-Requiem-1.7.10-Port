@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.7-1.7.10 (2026-12-18)
+
+- The crumb fix only affects the crumbs, the blocks are drawn as before everywhere else.
+
 ## 1.4.6-1.7.10 (2026-12-18)
 
 - Eating Guerk Ore or a Guerk Block shows crumbs of the block instead of random item textures.
