@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7-1.19.2 (2026-12-18)
+
+- New logo in the mod list: the Requiem Arrow in Guerk purple.
+
 ## 1.3.6-1.19.2 (2026-12-18)
 
 - Tinkers' Construct: Hungry is light purple like in 1.7.10, and the material name Guerk has the color of its ingots.
