@@ -50,11 +50,31 @@ public class EdibleBlockItem extends ItemBlock
         this.food = block instanceof ModBlock ? ((ModBlock) block).getFood() : null;
     }
 
+    /**
+     * Only the eating crumbs ask for the icon by damage alone, everything else goes through the stack below.
+     */
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage)
     {
         return crumbIcon != null ? crumbIcon : super.getIconFromDamage(damage);
+    }
+
+    /**
+     * Inventory, hand, item frame and dropped item keep the block's icon from the block atlas.
+     */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconIndex(ItemStack stack)
+    {
+        return super.getIconFromDamage(stack.getItemDamage());
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamageForRenderPass(int damage, int pass)
+    {
+        return super.getIconFromDamage(damage);
     }
 
     @Override
