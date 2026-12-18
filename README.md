@@ -14,16 +14,16 @@ Each is also a [GitHub release](https://github.com/GuerkHD/Minecraft-Requiem-1.7
 | Mod | Minecraft | Version | Download | Built from |
 |---|---|---|---|---|
 | Minecraft Requiem | 1.7.10 | **1.2.4** | [minecraftrequiem-1.2.4-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.2.4-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ 6904524 |
-| Gastrolithic Guerk | 1.7.10 | **1.4.5** | [gastrolithicguerk-1.4.5-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.4.5-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ 470b0e4 |
-| Minecraft Requiem (combined) | 1.7.10 | **1.4.5** | [minecraftrequiem-combined-1.4.5-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.4.5-1.7.10.jar) | `claude/minecraft-requiem-combined-1.7.10` @ da5b612 |
+| Gastrolithic Guerk | 1.7.10 | **1.4.6** | [gastrolithicguerk-1.4.6-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.4.6-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ 2107402 |
+| Minecraft Requiem (combined) | 1.7.10 | **1.4.6** | [minecraftrequiem-combined-1.4.6-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.4.6-1.7.10.jar) | `claude/minecraft-requiem-combined-1.7.10` @ 42d1248 |
 | Minecraft Requiem | 1.19.2 | **1.3.7** | [minecraftrequiem-1.3.7-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.3.7-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 2bc8f87 |
 
 SHA-256:
 
 ```
 9f6044c54267e3b2dd6b8afc9ea5f6a3554dc0b6998de977131172f015ad4153  minecraftrequiem-1.2.4-1.7.10.jar
-6cd6e4de35a138671d737ade2ff34b26580ffcb56358bd0a6a4024b611730d5d  gastrolithicguerk-1.4.5-1.7.10.jar
-c5256bd06ef459f46fb6370dcd889c1a25eb2357fee8f2b1ae0ca2b1000ad219  minecraftrequiem-combined-1.4.5-1.7.10.jar
+68251c45d09633771ca7d7eb1fa99b2ba5b67d5a43833bc7159c393b90ea8262  gastrolithicguerk-1.4.6-1.7.10.jar
+e3b3f8e882f7960a42f5cad2deabaaca225529de0d1649dc4fa6b7892a35ab91  minecraftrequiem-combined-1.4.6-1.7.10.jar
 e6db4e7e24a4c4b7060d8fe153529ebd278a80463a2cbbf2e91a63d229fd37a4  minecraftrequiem-1.3.7-1.19.2.jar
 ```
 
@@ -31,6 +31,8 @@ e6db4e7e24a4c4b7060d8fe153529ebd278a80463a2cbbf2e91a63d229fd37a4  minecraftrequi
 
 | Mod | Minecraft | Version | Download | Built from |
 |---|---|---|---|---|
+| Minecraft Requiem (combined) | 1.7.10 | 1.4.5 | [minecraftrequiem-combined-1.4.5-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.4.5-1.7.10.jar) | `claude/minecraft-requiem-combined-1.7.10` @ da5b612 |
+| Gastrolithic Guerk | 1.7.10 | 1.4.5 | [gastrolithicguerk-1.4.5-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.4.5-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ 470b0e4 |
 | Minecraft Requiem | 1.19.2 | 1.3.6 | [minecraftrequiem-1.3.6-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.3.6-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 3378543 |
 | Minecraft Requiem (combined) | 1.7.10 | 1.4.4 | [minecraftrequiem-combined-1.4.4-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.4.4-1.7.10.jar) | `claude/minecraft-requiem-combined-1.7.10` @ a160353 |
 | Minecraft Requiem | 1.19.2 | 1.1.1 | [minecraftrequiem-1.1.1-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.1.1-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 83b6cfd |
@@ -45,6 +47,8 @@ e6db4e7e24a4c4b7060d8fe153529ebd278a80463a2cbbf2e91a63d229fd37a4  minecraftrequi
 SHA-256:
 
 ```
+c5256bd06ef459f46fb6370dcd889c1a25eb2357fee8f2b1ae0ca2b1000ad219  minecraftrequiem-combined-1.4.5-1.7.10.jar
+6cd6e4de35a138671d737ade2ff34b26580ffcb56358bd0a6a4024b611730d5d  gastrolithicguerk-1.4.5-1.7.10.jar
 ce223775d59affe00a29d5e8ac48afe85c59f17fd53f07e286b8382c09301d42  minecraftrequiem-1.3.6-1.19.2.jar
 f463c2cb624064327dcd971780d599d6aa4362285deae377232af5f8b3cc2d98  minecraftrequiem-combined-1.4.4-1.7.10.jar
 a23410ce2598fa3b7b10ae78203e521d53f109fc4e770e12cbd3bb1d7a232ebf  minecraftrequiem-1.1.1-1.19.2.jar
