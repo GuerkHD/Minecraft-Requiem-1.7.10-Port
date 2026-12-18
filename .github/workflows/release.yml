@@ -1,0 +1,29 @@
+name: Releases
+
+# Every notes/<tag>.md that has no release yet becomes one, with <tag>.jar attached.
+# A notes file starts with "title: ..." and "commit: <full hash>", then a blank line and the release text.
+on:
+  push:
+    branches: [claude/releases]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for notes in notes/*.md; do
+            tag=$(basename "$notes" .md)
+            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            title=$(sed -n 's/^title: //p' "$notes" | head -1)
+            commit=$(sed -n 's/^commit: //p' "$notes" | head -1)
+            tail -n +4 "$notes" > body.md
+            gh release create "$tag" "$tag.jar" --target "$commit" --title "$title" --notes-file body.md
+          done

@@ -9,6 +9,8 @@ server. What changed is in each mod's CHANGELOG.md.
 
 ## Latest versions
 
+Each is also a [GitHub release](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases). A push to this branch turns every file in `notes/` that has no release yet into one, with the jar of the same name attached.
+
 | Mod | Minecraft | Version | Download | Built from |
 |---|---|---|---|---|
 | Minecraft Requiem | 1.7.10 | **1.2.4** | [minecraftrequiem-1.2.4-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.2.4-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ 6904524 |
