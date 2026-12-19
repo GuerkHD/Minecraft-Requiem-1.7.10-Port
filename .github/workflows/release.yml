@@ -1,6 +1,6 @@
 name: Releases
 
-# Every notes/<tag>.md that has no release yet becomes one, with <tag>.jar attached; existing ones take its title and text.
+# Every notes/<tag>.md that has no release yet becomes one, with <tag>.jar attached; existing ones take its title, text and jar.
 # A notes file starts with "title: ..." and "commit: <full hash>", then a blank line and the release text.
 # Releases without a notes file are deleted with their tag: older versions are only in this branch.
 on:
@@ -27,6 +27,8 @@ jobs:
             tail -n +4 "$notes" > body.md
             if gh release view "$tag" > /dev/null 2>&1; then
               gh release edit "$tag" --title "$title" --notes-file body.md
+              digest=$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq ".assets[] | select(.name == \"$tag.jar\") | .digest")
+              if [ "$digest" != "sha256:$(sha256sum "$tag.jar" | cut -d' ' -f1)" ]; then gh release upload "$tag" "$tag.jar" --clobber; fi
             else
               gh release create "$tag" "$tag.jar" --target "$commit" --title "$title" --notes-file body.md
             fi
