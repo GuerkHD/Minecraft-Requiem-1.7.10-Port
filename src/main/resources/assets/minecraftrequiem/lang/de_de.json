@@ -55,7 +55,7 @@
   "fluid_type.minecraftrequiem.molten_guerk": "Geschmolzenes Guerk",
   "material.minecraftrequiem.guerk": "Guerk",
   "modifier.minecraftrequiem.hungry": "Hungrig",
-  "modifier.minecraftrequiem.hungry.flavor": "Da geht noch was",
+  "modifier.minecraftrequiem.hungry.flavor": "Gastrolithisch!",
   "modifier.minecraftrequiem.hungry.description": "Nascht von allem, was es trifft und abbaut",
   "commands.minecraftrequiem.stand.give": "%s an %s gegeben",
   "commands.minecraftrequiem.stand.remove": "Stand von %s entfernt",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.9-1.19.2 (2026-12-20)
+
+- Hungry has a new flavor text: Gastrolithic!
+
 ## 1.3.8-1.19.2 (2026-12-20)
 
 - Tinkers' Construct: Hungry tools eat what they are made for: ores, logs, melons and pumpkins, clay and ripe crops,
