@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.8-1.7.10 (2026-12-20)
+
+- Tinkers' Construct: Hungry tools eat what they are made for: ores, logs, melons and pumpkins, clay and ripe crops,
+  also those of other mods. Only where the tool is effective and the block drops, so mining ore with an axe no longer
+  feeds you. Area tools and the lumber axe count every block.
+
 ## 1.4.7-1.7.10 (2026-12-18)
 
 - The crumb fix only affects the crumbs, the blocks are drawn as before everywhere else.
