@@ -56,7 +56,7 @@
   "material.minecraftrequiem.guerk": "Guerk",
   "modifier.minecraftrequiem.hungry": "Hungrig",
   "modifier.minecraftrequiem.hungry.flavor": "Da geht noch was",
-  "modifier.minecraftrequiem.hungry.description": "Treffer können einen halben Hungerpunkt stehlen, abgebautes Erz kann einen halben wiederherstellen. 1/3 Chance pro Guerk-Teil.",
+  "modifier.minecraftrequiem.hungry.description": "Nascht von allem, was es trifft und abbaut",
   "commands.minecraftrequiem.stand.give": "%s an %s gegeben",
   "commands.minecraftrequiem.stand.remove": "Stand von %s entfernt",
   "commands.minecraftrequiem.stand.none": "%s hat keinen Stand",

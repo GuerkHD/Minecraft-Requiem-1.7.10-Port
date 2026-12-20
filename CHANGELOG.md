@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.8-1.19.2 (2026-12-20)
+
+- Tinkers' Construct: Hungry tools eat what they are made for: ores, logs, melons and pumpkins, clay and ripe crops,
+  also those of other mods. Only where the tool is effective and the block drops, so mining ore with an axe no longer
+  feeds you. Area tools count every block, kama and scythe also their right-click harvest.
+- Shorter Hungry description, like the ones of Tinkers.
+
 ## 1.3.7-1.19.2 (2026-12-18)
 
 - New logo in the mod list: the Requiem Arrow in Guerk purple.

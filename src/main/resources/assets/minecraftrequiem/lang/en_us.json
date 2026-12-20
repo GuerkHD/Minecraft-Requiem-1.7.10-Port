@@ -56,7 +56,7 @@
   "material.minecraftrequiem.guerk": "Guerk",
   "modifier.minecraftrequiem.hungry": "Hungry",
   "modifier.minecraftrequiem.hungry.flavor": "Always room for more",
-  "modifier.minecraftrequiem.hungry.description": "Hits can steal half a shank and mined ores can restore half a shank. 1/3 chance per Guerk part.",
+  "modifier.minecraftrequiem.hungry.description": "Takes a bite of what it hits and mines",
   "commands.minecraftrequiem.stand.give": "Gave %s to %s",
   "commands.minecraftrequiem.stand.remove": "Removed the stand of %s",
   "commands.minecraftrequiem.stand.none": "%s has no stand",
