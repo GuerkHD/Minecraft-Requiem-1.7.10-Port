@@ -16,7 +16,7 @@ Each is also a [GitHub release](https://github.com/GuerkHD/Minecraft-Requiem-1.7
 | Minecraft Requiem | 1.7.10 | **1.2.4** | [minecraftrequiem-1.2.4-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.2.4-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ 6904524 |
 | Gastrolithic Guerk | 1.7.10 | **1.4.8** | [gastrolithicguerk-1.4.8-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.4.8-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ e3aed84 |
 | Minecraft Requiem (combined) | 1.7.10 | **1.4.8** | [minecraftrequiem-combined-1.4.8-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.4.8-1.7.10.jar) | `claude/minecraft-requiem-combined-1.7.10` @ 290b72c |
-| Minecraft Requiem | 1.19.2 | **1.3.8** | [minecraftrequiem-1.3.8-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.3.8-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 475cbf5 |
+| Minecraft Requiem | 1.19.2 | **1.3.9** | [minecraftrequiem-1.3.9-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.3.9-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 3fc0d1e |
 
 SHA-256:
 
@@ -24,7 +24,7 @@ SHA-256:
 9f6044c54267e3b2dd6b8afc9ea5f6a3554dc0b6998de977131172f015ad4153  minecraftrequiem-1.2.4-1.7.10.jar
 57a53f5e93c137e0e4b44892c7a4d00ccfc77199eef8af00164e151a37acc194  gastrolithicguerk-1.4.8-1.7.10.jar
 e8ef5e23029c5d4189effa9280bed18c790a5c7293e530722cd3f09caf18bc6d  minecraftrequiem-combined-1.4.8-1.7.10.jar
-f37f6554f5eec9f8bbf25801de79a5504583ef9b58bc60a99f32441d71fc43be  minecraftrequiem-1.3.8-1.19.2.jar
+a8ceb2cf7a77f91ca3ba1f04fee9f8a5929650bc328d8b47967558eab19fda57  minecraftrequiem-1.3.9-1.19.2.jar
 ```
 
 ## Older versions
@@ -33,6 +33,7 @@ Every version that was a GitHub release stays here. From the time before the Git
 
 | Mod | Minecraft | Version | Download | Built from |
 |---|---|---|---|---|
+| Minecraft Requiem | 1.19.2 | 1.3.8 | [minecraftrequiem-1.3.8-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.3.8-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 475cbf5 |
 | Minecraft Requiem (combined) | 1.7.10 | 1.4.7 | [minecraftrequiem-combined-1.4.7-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.4.7-1.7.10.jar) | `claude/minecraft-requiem-combined-1.7.10` @ 09bf5b6 |
 | Gastrolithic Guerk | 1.7.10 | 1.4.7 | [gastrolithicguerk-1.4.7-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.4.7-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ e6b147f |
 | Minecraft Requiem | 1.19.2 | 1.3.7 | [minecraftrequiem-1.3.7-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.3.7-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ 2bc8f87 |
@@ -54,6 +55,7 @@ Every version that was a GitHub release stays here. From the time before the Git
 SHA-256:
 
 ```
+f37f6554f5eec9f8bbf25801de79a5504583ef9b58bc60a99f32441d71fc43be  minecraftrequiem-1.3.8-1.19.2.jar
 a4f06d27652d3d3fd489cd884d81fc7de72a3d24fb65b1cd1b4c6a9bc3b31c75  minecraftrequiem-combined-1.4.7-1.7.10.jar
 3a68036896e6442d69e2f60ce138b5c8034c690f3aa37a54fbe7ce4bfe519706  gastrolithicguerk-1.4.7-1.7.10.jar
 e6db4e7e24a4c4b7060d8fe153529ebd278a80463a2cbbf2e91a63d229fd37a4  minecraftrequiem-1.3.7-1.19.2.jar
