@@ -8,6 +8,7 @@ import net.guerkhd.minecraftrequiem.block.ModBlocks;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -17,7 +18,11 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 /**
@@ -26,7 +31,8 @@ import java.util.Random;
  *   Tinkers generates all of these from the ore dictionary once a fluid type called "Guerk" exists.
  *   Guerk tools and armor melt like the iron ones: only undamaged, into the ingots they took.
  * - Guerk as a tool material (stats like the stone tier of the vanilla Guerk tools) that can be cast into tool parts.
- * - Guerk parts give tools the ability Hungry: Food Leech on hits and half a shank per mined ore, a 1/3 chance per part.
+ * - Guerk parts give tools the ability Hungry: Food Leech on hits and half a shank per mined food block (see
+ *   ModEvents.isFood), a 1/3 chance per part.
  */
 public class TinkersCompat
 {
@@ -97,12 +103,55 @@ public class TinkersCompat
 
     /**
      * Hungry: every Guerk part of the tool is a 1/3 chance, so three or more always work.
-     * Rolled for every hit (Food Leech) and every mined ore (half a shank), see ModEvents.
+     * Rolled for every hit (Food Leech) and every mined block (half a shank if it is food), see ModEvents.
      */
     public static boolean hungry(Random random, ItemStack stack)
     {
         int parts = guerkParts(stack);
         return parts > 0 && random.nextInt(3) < parts;
+    }
+
+    /**
+     * Tinkers' own idea of effective, asked the way Forge and vanilla ask a tool: its harvest level for the block's tool,
+     * or whether it can harvest the block's material. The scythe is a weapon and answers neither, so its materials are
+     * read from the field Tinkers keeps them in.
+     */
+    public static boolean isEffective(ItemStack stack, Block block, int meta)
+    {
+        Item item = stack.getItem();
+        String tool = block.getHarvestTool(meta);
+        if(tool != null && item.getHarvestLevel(stack, tool) >= 0 || item.canHarvestBlock(block, stack)) return true;
+        for(Material material : materials(item))
+        {
+            if(material == block.getMaterial()) return true;
+        }
+        return false;
+    }
+
+    /** Per tool class. Only a field is looked up: going through the methods would load client classes on a server. */
+    private static final Map<Class<?>, Material[]> MATERIALS = new HashMap<Class<?>, Material[]>();
+
+    private static Material[] materials(Item item)
+    {
+        Material[] materials = MATERIALS.get(item.getClass());
+        if(materials != null) return materials;
+
+        materials = new Material[0];
+        try
+        {
+            Field field = item.getClass().getDeclaredField("materials");
+            if(Modifier.isStatic(field.getModifiers()) && field.getType() == Material[].class)
+            {
+                field.setAccessible(true);
+                materials = (Material[]) field.get(null);
+            }
+        }
+        catch(ReflectiveOperationException | LinkageError e)
+        {
+            // Not there: the tool has answered above already, or is made for nothing.
+        }
+        MATERIALS.put(item.getClass(), materials);
+        return materials;
     }
 
     private static int guerkParts(ItemStack stack)

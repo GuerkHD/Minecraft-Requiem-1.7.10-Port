@@ -1,7 +1,6 @@
 package net.guerkhd.minecraftrequiem.event;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.guerkhd.minecraftrequiem.compat.TinkersCompat;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
@@ -18,6 +17,8 @@ import net.guerkhd.minecraftrequiem.stand.StandManager;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCake;
+import net.minecraft.block.BlockCrops;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -138,30 +139,44 @@ public class ModEvents
     }
 
     /**
-     * Hungry (Tinkers' tools with Guerk parts): a mined ore can restore half a shank.
-     * LOWEST, so a protection mod that cancels the break comes first; canceled events don't get here.
+     * Hungry (Tinkers' tools with Guerk parts): a mined food block can restore half a shank.
+     * The drops event comes for every harvested block, also the ones Tinkers' area tools break around it.
      */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onBlockBreak(BlockEvent.BreakEvent event)
+    @SubscribeEvent
+    public void onHarvestDrops(BlockEvent.HarvestDropsEvent event)
     {
-        EntityPlayer player = event.getPlayer();
-        if(player instanceof EntityPlayerMP && TinkersCompat.hungry(player.getRNG(), player.getHeldItem())
-                && isOre(event.block, event.blockMetadata))
+        EntityPlayer player = event.harvester;
+        if(!(player instanceof EntityPlayerMP)) return;
+
+        ItemStack held = player.getHeldItem();
+        Block block = event.block;
+        int meta = event.blockMetadata;
+        if(TinkersCompat.hungry(player.getRNG(), held) && isFood(block, meta) && TinkersCompat.isEffective(held, block, meta)
+                && block.canHarvestBlock(player, meta))
         {
             addFood((EntityPlayerMP) player, 1);
         }
     }
 
-    /** Ores by the ore dictionary: oreIron, oreGuerk, ... */
-    private static boolean isOre(Block block, int meta)
+    /**
+     * What Hungry tools eat: ores and logs by the ore dictionary, gourds and clay by material, ripe crops. Blocks of
+     * other mods made the same way count too. Which tool eats what follows from where it is effective.
+     * Clay only for the shovel: the silverfish stones are clay as well.
+     */
+    private static boolean isFood(Block block, int meta)
     {
+        Material material = block.getMaterial();
+        if(material == Material.gourd || material == Material.clay && "shovel".equals(block.getHarvestTool(meta))) return true;
+        if(block instanceof BlockCrops) return meta >= 7;
+
         // Redstone ore lights up when clicked, so it is always the lit one that gets mined.
         if(block == Blocks.lit_redstone_ore) block = Blocks.redstone_ore;
         Item item = Item.getItemFromBlock(block);
         if(item == null) return false;
         for(int id : OreDictionary.getOreIDs(new ItemStack(item, 1, meta)))
         {
-            if(OreDictionary.getOreName(id).startsWith("ore")) return true;
+            String name = OreDictionary.getOreName(id);
+            if(name.startsWith("ore") || name.equals("logWood")) return true;
         }
         return false;
     }
