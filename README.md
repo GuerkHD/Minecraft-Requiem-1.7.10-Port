@@ -42,5 +42,6 @@ started with.
 
 The jar ends up in `build/libs/` (the `-dev` jar is for development only). The build uses
 [RetroFuturaGradle](https://github.com/GTNewHorizons/RetroFuturaGradle) and downloads a Java 8 JDK by itself if needed.
-`./gradlew runClient` starts a development client. `tools/guerk_palette.py` checks the Guerk textures against the
-ingot's five colors, `tools/stand_textures.py` draws the stand skins (both need Pillow).
+`./gradlew runClient` starts a development client, `./gradlew runGameTestServer` runs the GameTests on a dedicated
+server (which accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA)). `tools/guerk_palette.py` checks the Guerk
+textures against the ingot's five colors, `tools/stand_textures.py` draws the stand skins (both need Pillow).
