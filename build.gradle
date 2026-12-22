@@ -93,6 +93,7 @@ minecraft {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             workingDirectory project.file('run')
+            forceExit false // otherwise ForgeGradle kills Gradle afterwards and every run looks failed
 
             property 'forge.logging.markers', 'REGISTRIES'
 
@@ -149,6 +150,9 @@ dependencies {
 
     compileOnly fg.deobf("slimeknights.mantle:Mantle:1.19.2-1.10.49")
     compileOnly fg.deobf("slimeknights.tconstruct:TConstruct:1.19.2-3.8.5.63")
+    // The GameTests for Hungry need Tinkers' Construct in the game
+    gametestImplementation fg.deobf("slimeknights.mantle:Mantle:1.19.2-1.10.49")
+    gametestImplementation fg.deobf("slimeknights.tconstruct:TConstruct:1.19.2-3.8.5.63")
 
     // Real mod deobf dependency examples - these get remapped to your current mappings
     // compileOnly fg.deobf("mezz.jei:jei-${mc_version}:${jei_version}:api") // Adds JEI API as a compile dependency

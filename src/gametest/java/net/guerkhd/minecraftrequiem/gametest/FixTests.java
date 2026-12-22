@@ -225,8 +225,8 @@ public class FixTests
         helper.succeed();
     }
 
-    // The stand entity is still there and behind its owner after 3605 ticks.
-    @GameTest(template = "empty", timeoutTicks = 3700)
+    // The stand entity is still there and behind its owner after 3605 ticks, all at once instead of over 3 minutes.
+    @GameTest(template = "empty")
     public static void stand_entity_lasts(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
@@ -235,13 +235,11 @@ public class FixTests
         PlayerStand s = stand(owner);
         StandManager.ensureStandEntity(owner, s);
         StandEntity entity = s.getStandEntity();
-        helper.runAtTickTime(3605, () ->
-        {
-            report("stand_entity_lasts", "after 3605 ticks: alive=" + entity.isAlive() + String.format(", distance to owner %.2f", horizontal(entity, owner)));
-            level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
-            check(helper, entity.isAlive() && Math.abs(horizontal(entity, owner) - 1.5) < 0.1, "stand gone after 3 minutes or no longer behind its owner");
-            helper.succeed();
-        });
+        for(int i = 0; i < 3605 && !entity.isRemoved(); i++) level.tickNonPassenger(entity);
+        report("stand_entity_lasts", "after " + entity.tickCount + " ticks: alive=" + entity.isAlive() + String.format(", distance to owner %.2f", horizontal(entity, owner)));
+        level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        check(helper, entity.tickCount >= 3605 && entity.isAlive() && Math.abs(horizontal(entity, owner) - 1.5) < 0.1, "stand gone after 3 minutes or no longer behind its owner");
+        helper.succeed();
     }
 
     // The stand stays behind its owner while they look 80 degrees down.

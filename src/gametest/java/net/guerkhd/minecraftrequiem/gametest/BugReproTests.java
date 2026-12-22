@@ -107,6 +107,7 @@ public class BugReproTests
             report("guerk_block_causes_constipation", "constipated after " + bites + " Guerk Blocks, no exception");
             check(helper, p.hasEffect(ModEffects.CONSTIPATION.get()), "never constipated after 50 blocks");
 
+            p.getFoodData().setFoodLevel(0);
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.APPLE));
             p.startUsingItem(InteractionHand.MAIN_HAND);
             report("guerk_block_causes_constipation", "apple while constipated: isUsingItem=" + p.isUsingItem());
