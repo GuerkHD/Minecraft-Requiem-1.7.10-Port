@@ -50,6 +50,9 @@ Teil 1 erzählt, wann was dazukam. Die Teile 2 bis 5 beschreiben jedes Thema ein
   - [Was 1.7.10 anders macht](#was-1710-anders-macht)
   - [Anbindung ohne Abhängigkeit](#anbindung-ohne-abhängigkeit)
   - [Tests](#tests)
+    - [GameTests](#gametests)
+    - [Startprobe](#startprobe)
+    - [Im Spiel](#im-spiel)
   - [Bauen und Releases](#bauen-und-releases)
 - [Anhang: Behobene Fehler](#anhang-behobene-fehler)
   - [Fehler des Originals](#fehler-des-originals)
@@ -555,16 +558,59 @@ Zwischen beiden Versionen liegen acht Jahre Minecraft. Was es 2014 noch nicht ga
 
 ## Anbindung ohne Abhängigkeit
 
-Keine der Mods braucht eine andere zum Starten. Zum Bauen braucht nur die 1.19.2 eine: Ihre Fähigkeit Hungry ist gegen die Schnittstelle von Tinkers’ geschrieben.
+Keine der Mods braucht eine andere, um zu laufen. Nur beim Kompilieren der 1.19.2 lädt Gradle von selbst Tinkers’ mit herunter: Die Klasse für Hungry erbt von einer Tinkers-Klasse, und die muss der Compiler kennen.
 
 - **1.7.10:** [`ModCompat`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/blob/claude/gastrolithic-guerk-1.7.10/src/main/java/net/guerkhd/gastrolithicguerk/compat/ModCompat.java) lädt jede Anbindung nur, wenn ihre Mod da ist, und spricht sie über IMC-Nachrichten, Reflection und das Ore-Dictionary an. Scheitert eine, steht das im Log, und das Spiel läuft weiter.
 - **1.19.2:** Rezepte und Material sind [JSON-Dateien](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes/src/main/resources/data/minecraftrequiem/recipes/compat) mit der Bedingung `forge:mod_loaded`.
 
 ## Tests
 
-Die 1.19.2 bringt 23 [GameTests](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes/src/gametest) mit, die auf einem Testserver echte Spielsituationen prüfen. Zehn der 21 Fehler ließen sich damit am unveränderten Original nachweisen.
+Seit dem 22.12.2026 werden beide Minecraft-Versionen auf dieselbe Weise geprüft, in drei Stufen. Zu einem neuen Fehler entsteht erst der Test, der an ihm scheitert, dann der Fix.
 
-1.7.10 kennt keine GameTests. Dort wurde auf einem echten Server und im Client geprüft, mit und ohne die unterstützten Mods.
+| Stufe | Wann | Was sie prüft |
+| --- | --- | --- |
+| GameTests | bei jeder Änderung | die Spielregeln, automatisch auf einem Testserver |
+| Startprobe | bei jedem Release | das fertige Jar auf einem normalen Forge-Server, allein und mit den unterstützten Mods |
+| Im Spiel | wenn sich etwas Sichtbares ändert | Darstellung und Bedienung, von Hand nach fester Liste |
+
+### GameTests
+
+GameTests spielen kleine Szenen auf einem echten Server nach und vergleichen das Ergebnis, etwa ob ein Stand nach 3605 Ticks noch hinter seinem Nutzer schwebt. `./gradlew runGameTestServer` führt alle aus.
+
+| Mod | Tests |
+| --- | --- |
+| Minecraft Requiem, 1.19.2 | [31](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes/src/gametest) |
+| Kombi-Mod, 1.7.10 | [28](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10/src/gametest) |
+| Minecraft Requiem, 1.7.10 | [17](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10/src/gametest) |
+| Gastrolithic Guerk, 1.7.10 | [11](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10/src/gametest) |
+
+- **Gleiche Namen:** Ein Test heißt in beiden Minecraft-Versionen gleich. Drei gibt es nur in 1.19.2, weil 1.7.10 das Geprüfte nicht kennt: Erz per Datapack, die Versionsprüfung des Netzwerkkanals und die Rechtsklick-Ernte mit der Kama.
+- **1.7.10** hat von Haus aus keine GameTests. Dort spielt ein kleiner eigener Nachbau sie ab, alle zugleich in einer flachen Welt und so schnell, wie der Server rechnen kann.
+- **Hungry** wird mit dem echten Tinkers’ Construct geprüft. Nur die Tests brauchen es, die Mods selbst nicht.
+- **Gegenprobe:** Zehn der 21 Fehler des Originals ließen sich mit den Tests am unveränderten Code nachweisen. In 1.7.10 wurden die alten Fehler probeweise wieder eingebaut, und jeder der 28 Tests schlug an.
+
+### Startprobe
+
+[`tools/start_check.sh`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/blob/claude/releases/tools/start_check.sh) startet ein fertiges Jar so, wie Spieler es bekommen. Bestanden ist die Probe, wenn der Server hochfährt, die Mod geladen ist, kein Fehler von ihr im Log steht und der Server sauber wieder herunterfährt.
+
+Am 22.12.2026 bestanden alle vier aktuellen Jars, allein und mit diesen Mods:
+
+| Jar | Gestartet mit |
+| --- | --- |
+| Gastrolithic Guerk und Kombi-Mod, 1.7.10 | Tinkers’ Construct, IndustrialCraft 2, Mekanism, Thermal Expansion, Railcraft und Thaumcraft 4; in einem zweiten Lauf Applied Energistics 2 und Ender IO |
+| Minecraft Requiem, 1.7.10 | Thaumcraft 4 |
+| Minecraft Requiem, 1.19.2 | Tinkers’ Construct, Mekanism, Create, Immersive Engineering und Thermal Expansion |
+
+### Im Spiel
+
+Was nur ein Auge beurteilen kann, wird im Client nach dieser Liste angesehen, in 1.7.10 wie in 1.19.2:
+
+- **Stands:** richtiges Modell und richtiger Skin, hinter dem Nutzer, in der eingestellten Deckkraft und für Spieler ohne Stand unsichtbar
+- **HUD:** Kopf, Name und Kosten; graue Keulen bei zu wenig Nahrung, rotes Zittern beim Fehlversuch, der gehaltene Gegenstand bei Highway to Hell
+- **Partikel:** ゴ beim Erwachen, Schimmel bei Green Day, Krümel beim Essen des Guerkblocks
+- **Texturen:** Blöcke, Gegenstände, die Rüstung am Körper, geschmolzenes Guerk und die Tinkers-Teile
+- **Config:** Der Bildschirm unter Mods öffnet sich, und geänderte Werte wirken.
+- **Texte:** Namen und Tooltips auf Deutsch und Englisch
 
 ## Bauen und Releases
 
