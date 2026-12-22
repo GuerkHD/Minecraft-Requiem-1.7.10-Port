@@ -1,7 +1,8 @@
 # Releases
 
 Built jars of Minecraft Requiem and Gastrolithic Guerk. Put the jar into the `mods` folder of every client and of the
-server. What changed is in each mod's CHANGELOG.md.
+server. What changed is in each mod's CHANGELOG.md, the history and documentation of the whole project (in German) in
+[docs](docs/README.md).
 
 - **Minecraft 1.7.10** (Forge 10.13.4.1614, Java 8): either the two separate mods, which each also work on their own,
   or the combined jar with both in one. Never both: the item IDs differ.
