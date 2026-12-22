@@ -1,3 +1,6 @@
+import com.gtnewhorizons.retrofuturagradle.minecraft.RunMinecraftTask
+import com.gtnewhorizons.retrofuturagradle.util.Distribution
+
 plugins {
     id 'java-library'
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
@@ -29,6 +32,55 @@ tasks.named('injectTags', com.gtnewhorizons.retrofuturagradle.mcp.InjectTagsTask
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'GTNH Maven' // Tinkers' Construct, only for the tests
+        url = 'https://nexus.gtnewhorizons.com/repository/public/'
+        mavenContent { includeGroup('com.github.GTNewHorizons') }
+    }
+}
+
+// The GameTests live in a source set of their own, so they stay out of the mod jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+    }
+}
+
+dependencies {
+    gametestImplementation('com.github.GTNewHorizons:TinkersConstruct:1.15.2-GTNH:dev') { transitive = false }
+    gametestRuntimeOnly('com.github.GTNewHorizons:Mantle:0.6.0:dev') { transitive = false }
+    gametestRuntimeOnly('it.unimi.dsi:fastutil:8.5.15') // used by Tinkers' Construct
+}
+
+// Runs the GameTests on a dedicated server with a fresh flat world.
+tasks.register('runGameTestServer', RunMinecraftTask, Distribution.DEDICATED_SERVER).configure {
+    setup(project)
+    group = 'Modded Minecraft'
+    description = 'Runs the GameTests'
+    mainClass = 'GradleStartServer'
+    classpath(tasks.named('runServer').get().classpath, sourceSets.gametest.runtimeClasspath)
+    args 'nogui'
+    workingDir = file('run/gametest')
+    ignoreExitValue = true // the report says more
+    doFirst {
+        workingDir.deleteDir()
+        workingDir.mkdirs()
+        new File(workingDir, 'eula.txt').text = 'eula=true' // https://aka.ms/MinecraftEULA
+        new File(workingDir, 'server.properties').text = '''\
+            server-ip=127.0.0.1
+            server-port=0
+            online-mode=false
+            snooper-enabled=false
+            level-type=FLAT
+            generate-structures=false
+            '''.stripIndent()
+    }
+    doLast {
+        def report = new File(workingDir, 'gametest.txt')
+        def result = report.exists() ? report.text : "The tests didn't run, see ${workingDir}/logs"
+        if(!result.startsWith('All')) throw new GradleException(result)
+        println result
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

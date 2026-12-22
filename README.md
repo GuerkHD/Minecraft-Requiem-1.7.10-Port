@@ -27,5 +27,6 @@ whose stands run on food, but each mod works without the other.
 
 The jar ends up in `build/libs/` (the `-dev` jar is for development only). The build uses
 [RetroFuturaGradle](https://github.com/GTNewHorizons/RetroFuturaGradle) and downloads a Java 8 JDK by itself if needed.
-`./gradlew runClient` starts a development client. `python3 tools/guerk_palette.py check` checks the textures against
-the five colors of the Guerk Ingot (needs Pillow).
+`./gradlew runClient` starts a development client, `./gradlew runGameTestServer` runs the GameTests on a dedicated
+server (which accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA)). `python3 tools/guerk_palette.py check` checks
+the textures against the five colors of the Guerk Ingot (needs Pillow).
