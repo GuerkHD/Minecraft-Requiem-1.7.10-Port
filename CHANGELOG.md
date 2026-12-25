@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.5-1.7.10 (2026-12-25)
+
+- Three Freeze: frozen players can no longer jump or swim away, and their field of view stays the same.
+- Three Freeze: hitting a target that is already frozen costs no food.
+- Three Freeze also holds slimes.
+
 ## 1.2.4-1.7.10 (2026-12-08)
 
 - Gold Infused Obsidian resists explosions like obsidian (1200, was 30).
