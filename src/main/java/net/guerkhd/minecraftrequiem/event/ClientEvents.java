@@ -12,6 +12,7 @@ import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.client.StandHudOverlay;
 import net.guerkhd.minecraftrequiem.compat.TinkersCompat;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.networking.packet.AbilityC2SPacket;
@@ -19,8 +20,10 @@ import net.guerkhd.minecraftrequiem.networking.packet.StandC2SPacket;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.guerkhd.minecraftrequiem.util.KeyBinding;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MovementInput;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
@@ -34,6 +37,10 @@ public class ClientEvents
     /** FML event bus (input, ticks and the config screen). */
     public static class ClientFmlEvents
     {
+        /** Never presses anything. */
+        private static final MovementInput NO_INPUT = new MovementInput();
+        private MovementInput playerInput;
+
         @SubscribeEvent
         public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event)
         {
@@ -63,6 +70,20 @@ public class ClientEvents
             {
                 event.player.motionY = 0.2;
             }
+        }
+
+        /** Three Freeze: no walking, jumping, swimming or steering. */
+        @SubscribeEvent
+        public void onThreeFreeze(TickEvent.PlayerTickEvent event)
+        {
+            if(event.phase != TickEvent.Phase.START || event.player != Minecraft.getMinecraft().thePlayer) return;
+
+            EntityPlayerSP player = (EntityPlayerSP) event.player;
+            boolean frozen = player.isPotionActive(ModEffects.THREE_FREEZE);
+            if(frozen == (player.movementInput == NO_INPUT)) return;
+
+            if(frozen) playerInput = player.movementInput;
+            player.movementInput = frozen ? NO_INPUT : playerInput;
         }
     }
 

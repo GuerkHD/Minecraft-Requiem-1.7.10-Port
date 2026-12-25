@@ -218,6 +218,14 @@ public class ModEvents
         }
     }
 
+    /** Three Freeze: slimes steer their jumps no matter how slow they are. */
+    @SubscribeEvent
+    public void onLivingJump(LivingEvent.LivingJumpEvent event)
+    {
+        EntityLivingBase entity = event.entityLiving;
+        if(entity.isPotionActive(ModEffects.THREE_FREEZE)) entity.moveForward = entity.moveStrafing = 0;
+    }
+
     private static void threeFreeze(EntityLivingBase entity, Entity source)
     {
         if(!(source instanceof EntityPlayerMP) || isStand(entity)) return;
