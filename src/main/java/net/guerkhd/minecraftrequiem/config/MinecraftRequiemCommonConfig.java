@@ -43,7 +43,7 @@ public class MinecraftRequiemCommonConfig
         MAGICIANS_RED_COST = cost(builder, "fireballCost", 5, "How much food Magician's Red's fireball costs.");
         C_MOON_COST = cost(builder, "cMoonCost", 7, "How much food C-Moon's gravity reversal costs.");
         WEATHER_REPORT_COST = cost(builder, "weatherReportCost", 6, "How much food Weather Report's weather control costs.");
-        ECHOES_ACT_3_COST = cost(builder, "act3Cost", 12, "How much food freezing a target with Echoes Act 3 costs.");
+        ECHOES_ACT_3_COST = cost(builder, "act3Cost", 12, "How much food each hit with Echoes Act 3 costs.");
         KILLER_QUEEN_COST = cost(builder, "bombCost", 7, "How much food detonating Killer Queen's bombs costs.");
         KING_CRIMSON_COST = cost(builder, "epitaphCost", 9, "How much food King Crimson's Epitaph costs.");
         GREEN_DAY_COST = cost(builder, "greenDayCost", 12, "How much food Green Day's mold costs.");
