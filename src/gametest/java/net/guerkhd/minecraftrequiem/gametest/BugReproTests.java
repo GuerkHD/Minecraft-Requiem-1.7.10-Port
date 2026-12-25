@@ -12,6 +12,7 @@ import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -51,6 +52,14 @@ public class BugReproTests
     static void check(boolean ok, String message) { if(!ok) throw new AssertionError(message); }
 
     static void report(String test, String text) { MinecraftRequiem.LOGGER.info("REQUIEM-TEST {}: {}", test, text); }
+
+    /** FoodStats has no setter on a server. */
+    static void setFood(EntityPlayer p, int level)
+    {
+        NBTTagCompound nbt = new NBTTagCompound();
+        nbt.setInteger("foodLevel", level);
+        p.getFoodStats().readNBT(nbt);
+    }
 
     static void hold(EntityPlayer p, ItemStack stack) { p.inventory.mainInventory[p.inventory.currentItem] = stack; }
 
