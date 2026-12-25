@@ -76,7 +76,7 @@ public class MinecraftRequiemCommonConfig
         MAGICIANS_RED_COST = config.getInt("fireballCost", COSTS, 5, 0, 20, "How much food Magician's Red's fireball costs.");
         C_MOON_COST = config.getInt("cMoonCost", COSTS, 7, 0, 20, "How much food C-Moon's gravity reversal costs.");
         WEATHER_REPORT_COST = config.getInt("weatherReportCost", COSTS, 6, 0, 20, "How much food Weather Report's weather control costs.");
-        ECHOES_ACT_3_COST = config.getInt("act3Cost", COSTS, 12, 0, 20, "How much food each hit with Echoes Act 3 costs.");
+        ECHOES_ACT_3_COST = config.getInt("act3Cost", COSTS, 12, 0, 20, "How much food freezing a target with Echoes Act 3 costs.");
         KILLER_QUEEN_COST = config.getInt("bombCost", COSTS, 7, 0, 20, "How much food detonating Killer Queen's bombs costs.");
         KING_CRIMSON_COST = config.getInt("epitaphCost", COSTS, 9, 0, 20, "How much food King Crimson's Epitaph costs.");
         GREEN_DAY_COST = config.getInt("greenDayCost", COSTS, 12, 0, 20, "How much food Green Day's mold costs.");
