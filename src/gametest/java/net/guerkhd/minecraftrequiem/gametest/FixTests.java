@@ -30,6 +30,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.WorldSettings;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -361,5 +362,27 @@ public class FixTests
             check(moved < 0.05, String.format("slime hops away (%.2f blocks)", moved));
             helper.succeed();
         });
+    }
+
+    // Hits on a target that is already frozen are free.
+    @GameTest
+    public static void three_freeze_costs_once(GameTestHelper helper)
+    {
+        FakePlayer user = player(helper, "requiem_echoes");
+        user.theItemInWorldManager.setGameType(WorldSettings.GameType.SURVIVAL);
+        PlayerStand s = PlayerStand.get(user);
+        s.makeStandUser(); s.setStandID(StandType.ECHOES.ordinal()); s.activateStand();
+        EntityPig pig = helper.spawn(new EntityPig(helper.getLevel()), 2.5, 1, 2.5);
+        int[] cost = new int[2];
+        for(int i = 0; i < 2; i++)
+        {
+            setFood(user, 20);
+            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(pig, DamageSource.causePlayerDamage(user), 1f));
+            cost[i] = 20 - user.getFoodStats().getFoodLevel();
+        }
+        report("three_freeze_costs_once", "first hit: " + cost[0] + " food, second hit: " + cost[1] + " food");
+        check(cost[0] > 0 && pig.isPotionActive(ModEffects.THREE_FREEZE), "first hit doesn't freeze");
+        check(cost[1] == 0, "hitting a frozen target costs " + cost[1] + " food");
+        helper.succeed();
     }
 }
