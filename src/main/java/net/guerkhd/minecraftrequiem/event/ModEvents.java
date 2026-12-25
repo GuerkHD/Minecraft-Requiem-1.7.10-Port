@@ -171,6 +171,8 @@ public class ModEvents
 
     private static void threeFreeze(LivingEntity entity, Entity source)
     {
+        // A frozen target stays frozen (ModTickEvents), so hitting it again costs nothing.
+        if(entity.hasEffect(ModEffects.THREE_FREEZE.get())) return;
         if(!(source instanceof ServerPlayer player) || isStand(entity)) return;
         if(getStandType(player) != StandType.ECHOES || !standIsActive(player)) return;
 

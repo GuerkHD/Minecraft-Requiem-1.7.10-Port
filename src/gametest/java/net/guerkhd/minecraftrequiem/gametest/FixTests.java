@@ -393,4 +393,25 @@ public class FixTests
             helper.succeed();
         });
     }
+
+    // Hits on a target that is already frozen are free.
+    @GameTest(template = "empty")
+    public static void three_freeze_costs_once(GameTestHelper helper)
+    {
+        FakePlayer user = player(helper, "requiem_echoes");
+        PlayerStand s = stand(user);
+        s.makeStandUser(); s.setStandID(StandType.ECHOES.ordinal()); s.activateStand();
+        Pig pig = helper.spawn(EntityType.PIG, new Vec3(2.5, 2, 2.5));
+        int[] cost = new int[2];
+        for(int i = 0; i < 2; i++)
+        {
+            user.getFoodData().setFoodLevel(20);
+            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(pig, DamageSource.playerAttack(user), 1f));
+            cost[i] = 20 - user.getFoodData().getFoodLevel();
+        }
+        report("three_freeze_costs_once", "first hit: " + cost[0] + " food, second hit: " + cost[1] + " food");
+        check(helper, cost[0] > 0 && pig.hasEffect(ModEffects.THREE_FREEZE.get()), "first hit doesn't freeze");
+        check(helper, cost[1] == 0, "hitting a frozen target costs " + cost[1] + " food");
+        helper.succeed();
+    }
 }
