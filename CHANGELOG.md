@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.10-1.19.2 (2026-12-25)
+
+- Three Freeze: frozen players can no longer jump or swim away, and their field of view stays the same.
+- Three Freeze: hitting a target that is already frozen costs no food.
+
 ## 1.3.9-1.19.2 (2026-12-20)
 
 - Hungry has a new flavor text: Gastrolithic!
