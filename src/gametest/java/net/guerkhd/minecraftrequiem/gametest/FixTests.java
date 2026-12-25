@@ -23,6 +23,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BedBlock;
@@ -359,5 +360,37 @@ public class FixTests
         report("three_freeze_stops", "movement speed " + speed + ", Slowness: " + slowness);
         check(helper, speed == 0 && !slowness, "Three Freeze doesn't stop the zombie on its own");
         helper.succeed();
+    }
+
+    // Three Freeze keeps the speed of players: the field of view depends on it. Their client holds them instead.
+    @GameTest(template = "empty")
+    public static void three_freeze_keeps_player_speed(GameTestHelper helper)
+    {
+        FakePlayer p = player(helper, "requiem_frozen");
+        double before = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        p.addEffect(new MobEffectInstance(ModEffects.THREE_FREEZE.get(), 20, 0, false, false, true));
+        double after = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        report("three_freeze_keeps_player_speed", "movement speed " + before + " -> " + after);
+        check(helper, before == after, "Three Freeze changes the player's speed and with it the field of view");
+        helper.succeed();
+    }
+
+    // Slimes move by jumping. Frozen ones hop in place.
+    @GameTest(template = "empty")
+    public static void three_freeze_holds_slimes(GameTestHelper helper)
+    {
+        Slime slime = helper.spawn(EntityType.SLIME, new Vec3(2.5, 2, 2.5));
+        slime.addEffect(new MobEffectInstance(ModEffects.THREE_FREEZE.get(), 200, 0, false, false, true));
+        Vec3 start = slime.position();
+        double[] height = new double[1];
+        helper.onEachTick(() -> height[0] = Math.max(height[0], slime.getY() - start.y));
+        helper.runAtTickTime(90, () ->
+        {
+            double moved = BugReproTests.horizontal(slime, start);
+            report("three_freeze_holds_slimes", String.format("size %d, hopped %.2f high, moved %.2f blocks", slime.getSize(), height[0], moved));
+            check(helper, height[0] > 0.3, "slime hasn't hopped");
+            check(helper, moved < 0.05, String.format("slime hops away (%.2f blocks)", moved));
+            helper.succeed();
+        });
     }
 }

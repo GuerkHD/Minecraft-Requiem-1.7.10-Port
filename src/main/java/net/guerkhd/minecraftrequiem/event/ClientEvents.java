@@ -2,6 +2,7 @@ package net.guerkhd.minecraftrequiem.event;
 
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.client.*;
+import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.entity.ModEntities;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
@@ -11,12 +12,14 @@ import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.guerkhd.minecraftrequiem.util.KeyBinding;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.Input;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -55,6 +58,17 @@ public class ClientEvents
                 Vec3 motion = event.player.getDeltaMovement();
                 event.player.setDeltaMovement(motion.x, 0.2, motion.z);
             }
+        }
+
+        /** Three Freeze: no walking, jumping, swimming or steering. */
+        @SubscribeEvent
+        public static void onMovementInput(MovementInputUpdateEvent event)
+        {
+            if(!event.getEntity().hasEffect(ModEffects.THREE_FREEZE.get())) return;
+
+            Input input = event.getInput();
+            input.leftImpulse = input.forwardImpulse = 0;
+            input.up = input.down = input.left = input.right = input.jumping = false;
         }
 
         /**
