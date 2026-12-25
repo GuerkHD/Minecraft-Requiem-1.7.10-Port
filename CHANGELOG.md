@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.11-1.19.2 (2026-12-25)
+
+- The config comment of Echoes Act 3 reads as it did before 1.3.10.
+
 ## 1.3.10-1.19.2 (2026-12-25)
 
 - Three Freeze: frozen players can no longer jump or swim away, and their field of view stays the same.
