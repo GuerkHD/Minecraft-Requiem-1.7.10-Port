@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.9-1.7.10 (2026-12-25)
+
+- Three Freeze: frozen players can no longer jump or swim away, and their field of view stays the same.
+- Three Freeze: hitting a target that is already frozen costs no food.
+- Three Freeze also holds slimes.
+
 ## 1.4.8-1.7.10 (2026-12-20)
 
 - Tinkers' Construct: Hungry tools eat what they are made for: ores, logs, melons and pumpkins, clay and ripe crops,
