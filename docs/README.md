@@ -1,6 +1,6 @@
 # Minecraft Requiem: Projektdokumentation
 
-*Stand: 22.12.2026. Diese Datei wird bei jedem Release aus dem Projektdokument neu erzeugt, Änderungen hier gehen dabei verloren.*
+*Stand: 25.12.2026. Diese Datei wird bei jedem Release aus dem Projektdokument neu erzeugt, Änderungen hier gehen dabei verloren.*
 
 Aus einer 1.19.2-Mod vom September 2023 sind vier Mods für zwei Minecraft-Versionen geworden. Zwei Ideen tragen sie alle: Guerk ist ein Erz, das man essen kann, und die Stands aus JoJo’s Bizarre Adventure bezahlen ihre Fähigkeiten mit Hunger.
 
@@ -68,10 +68,10 @@ Jede Fassung ist auf dem gleichen Stand, soweit ihre Minecraft-Version das zulä
 
 | Mod | Minecraft | Version | Inhalt | Branch |
 | --- | --- | --- | --- | --- |
-| Minecraft Requiem | 1.19.2 | [1.3.9](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.3.9-1.19.2) | Guerk und Stands | [`claude/minecraft-requiem-1.19.2-fixes`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes) |
-| Minecraft Requiem, Kombi | 1.7.10 | [1.4.8](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-combined-1.4.8-1.7.10) | Guerk und Stands | [`claude/minecraft-requiem-combined-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10) |
+| Minecraft Requiem | 1.19.2 | [1.3.10](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.3.10-1.19.2) | Guerk und Stands | [`claude/minecraft-requiem-1.19.2-fixes`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes) |
+| Minecraft Requiem, Kombi | 1.7.10 | [1.4.9](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-combined-1.4.9-1.7.10) | Guerk und Stands | [`claude/minecraft-requiem-combined-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10) |
 | Gastrolithic Guerk | 1.7.10 | [1.4.8](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/gastrolithicguerk-1.4.8-1.7.10) | nur Guerk | [`claude/gastrolithic-guerk-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10) |
-| Minecraft Requiem | 1.7.10 | [1.2.4](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.2.4-1.7.10) | nur Stands | [`claude/minecraft-requiem-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10) |
+| Minecraft Requiem | 1.7.10 | [1.2.5](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.2.5-1.7.10) | nur Stands | [`claude/minecraft-requiem-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10) |
 
 ![Stammbaum der Fassungen: aus dem Original wurden die Kombi-Mod, zwei Einzelmods und die heutige 1.19.2-Fassung](img/stammbaum.png)
 
@@ -123,7 +123,7 @@ Seitdem geht jede Änderung in jede Fassung, in die sie passt. Die Stands als ei
 
 Im Dezember wuchs vor allem das Drumherum: Amboss-Reparatur, Truhenfunde, Einschmelzen bei Tinkers’ Construct, Create und Bonus-Nuggets in Thaumcraft. ProjectE war nur in 1.4.0 (1.7.10) und 1.3.0 (1.19.2) dabei und flog am selben Tag wieder heraus, weil die Werte nicht an der Mod selbst geprüft waren.
 
-Zwei Durchsichten des ganzen Projekts am 07. und 08.12. brachten eine Reihe kleiner Fehler ans Licht, danach bekamen die Guerk-Blöcke die Werte von Gold. Am 18.12. folgten die ersten GitHub-Releases, ein neues Logo und richtige Krümel beim Essen, am 20.12. die heutige Form von Hungry.
+Zwei Durchsichten des ganzen Projekts am 07. und 08.12. brachten eine Reihe kleiner Fehler ans Licht, danach bekamen die Guerk-Blöcke die Werte von Gold. Am 18.12. folgten die ersten GitHub-Releases, ein neues Logo und richtige Krümel beim Essen, am 20.12. die heutige Form von Hungry, am 25.12. ein Three Freeze, dem man nicht mehr davonspringt.
 
 ## Versionstabelle
 
@@ -131,6 +131,7 @@ Jede Zeile ist ein Schwung von Versionen, der neueste oben. Leere Felder heißen
 
 | Datum | 1.19.2 | Kombi 1.7.10 | Guerk 1.7.10 | Stands 1.7.10 | Inhalt |
 | --- | --- | --- | --- | --- | --- |
+| 25.12.2026 | 1.3.10 | 1.4.9 |  | 1.2.5 | Three Freeze hält Spieler fest und kostet nur noch einmal |
 | 20.12.2026 | 1.3.9 |  |  |  | Hungry mit dem Flavor-Text „Gastrolithisch!“ |
 | 20.12.2026 | 1.3.8 | 1.4.8 | 1.4.8 |  | Hungry frisst, wofür das Werkzeug gemacht ist |
 | 18.12.2026 |  | 1.4.7 | 1.4.7 |  | Krümel-Symbol nur noch beim Essen |
@@ -326,7 +327,7 @@ Jede Fähigkeit außer der von Highway to Hell kostet Nahrung. Die Kosten lassen
 | Magician’s Red | 2½ | wirft Feuerbälle und schützt vor Feuer |
 | C-Moon | 3½ | kehrt die Schwerkraft um |
 | Weather Report | 3 | ruft Gewitter und Blitze |
-| Echoes Act 3 | 6 pro Treffer | macht Getroffene unbeweglich |
+| Echoes Act 3 | 6 pro Einfrieren | macht Getroffene unbeweglich |
 | Highway to Hell | Leben | reicht jeden Schaden weiter |
 | Killer Queen | 3½ | macht Getroffene zu Bomben |
 | King Crimson | 4½ | überspringt den nächsten Treffer |
@@ -362,9 +363,9 @@ Der erste Einsatz ruft ein Gewitter von 60 Sekunden. Während es donnert, schlä
 
 ### Echoes Act 3
 
-Wer von einem Nutzer mit gerufenem Echoes getroffen wird, ist eine Sekunde lang unbeweglich, und zwar immer wieder neu, solange er näher als 5 Blöcke ist. `V` hat keine Funktion, denn jeder Treffer kostet bereits.
+Wer von einem Nutzer mit gerufenem Echoes getroffen wird, ist eine Sekunde lang unbeweglich, und zwar immer wieder neu, solange er näher als 5 Blöcke ist. `V` hat keine Funktion, denn schon das Einfrieren kostet. Weitere Treffer auf ein eingefrorenes Ziel sind frei.
 
-Früher gab der Effekt jeden Tick Langsamkeit, was unnötig viele Pakete verschickte. Seit der zweiten Durchsicht setzt er die Geschwindigkeit selbst auf 0 und wird nur erneuert, wenn er zur Hälfte abgelaufen ist.
+Früher gab der Effekt jeden Tick Langsamkeit, was unnötig viele Pakete verschickte. Seit der zweiten Durchsicht setzt er die Geschwindigkeit von Mobs selbst auf 0 und wird nur erneuert, wenn er zur Hälfte abgelaufen ist. Für Spieler reicht das nicht: Das Sichtfeld hängt am Tempo, Springen und Schwimmen dagegen nicht. Ihr Tempo bleibt deshalb, wie es ist, und ihr Client ignoriert die Bewegungstasten.
 
 ### Highway to Hell
 
@@ -579,21 +580,21 @@ GameTests spielen kleine Szenen auf einem echten Server nach und vergleichen das
 
 | Mod | Tests |
 | --- | --- |
-| Minecraft Requiem, 1.19.2 | [31](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes/src/gametest) |
-| Kombi-Mod, 1.7.10 | [28](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10/src/gametest) |
-| Minecraft Requiem, 1.7.10 | [17](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10/src/gametest) |
+| Minecraft Requiem, 1.19.2 | [34](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes/src/gametest) |
+| Kombi-Mod, 1.7.10 | [31](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10/src/gametest) |
+| Minecraft Requiem, 1.7.10 | [20](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10/src/gametest) |
 | Gastrolithic Guerk, 1.7.10 | [11](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10/src/gametest) |
 
 - **Gleiche Namen:** Ein Test heißt in beiden Minecraft-Versionen gleich. Drei gibt es nur in 1.19.2, weil 1.7.10 das Geprüfte nicht kennt: Erz per Datapack, die Versionsprüfung des Netzwerkkanals und die Rechtsklick-Ernte mit der Kama.
 - **1.7.10** hat von Haus aus keine GameTests. Dort spielt ein kleiner eigener Nachbau sie ab, alle zugleich in einer flachen Welt und so schnell, wie der Server rechnen kann.
 - **Hungry** wird mit dem echten Tinkers’ Construct geprüft. Nur die Tests brauchen es, die Mods selbst nicht.
-- **Gegenprobe:** Zehn der 21 Fehler des Originals ließen sich mit den Tests am unveränderten Code nachweisen. In 1.7.10 wurden die alten Fehler probeweise wieder eingebaut, und jeder der 28 Tests schlug an.
+- **Gegenprobe:** Zehn der 21 Fehler des Originals ließen sich mit den Tests am unveränderten Code nachweisen. In 1.7.10 wurden die alten Fehler probeweise wieder eingebaut, und jeder der damals 28 Tests schlug an.
 
 ### Startprobe
 
 [`tools/start_check.sh`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/blob/claude/releases/tools/start_check.sh) startet ein fertiges Jar so, wie Spieler es bekommen. Bestanden ist die Probe, wenn der Server hochfährt, die Mod geladen ist, kein Fehler von ihr im Log steht und der Server sauber wieder herunterfährt.
 
-Am 22.12.2026 bestanden alle vier aktuellen Jars, allein und mit diesen Mods:
+Alle vier aktuellen Jars haben bestanden, Gastrolithic Guerk am 22.12.2026 und die übrigen am 25.12.2026, allein und mit diesen Mods:
 
 | Jar | Gestartet mit |
 | --- | --- |
@@ -608,6 +609,7 @@ Was nur ein Auge beurteilen kann, wird im Client nach dieser Liste angesehen, in
 - **Stands:** richtiges Modell und richtiger Skin, hinter dem Nutzer, in der eingestellten Deckkraft und für Spieler ohne Stand unsichtbar
 - **HUD:** Kopf, Name und Kosten; graue Keulen bei zu wenig Nahrung, rotes Zittern beim Fehlversuch, der gehaltene Gegenstand bei Highway to Hell
 - **Partikel:** ゴ beim Erwachen, Schimmel bei Green Day, Krümel beim Essen des Guerkblocks
+- **Three Freeze:** Das Sichtfeld bleibt gleich, gehaltene Tasten bewegen nichts, auch nicht im Wasser, und danach geht alles wieder.
 - **Texturen:** Blöcke, Gegenstände, die Rüstung am Körper, geschmolzenes Guerk und die Tinkers-Teile
 - **Config:** Der Bildschirm unter Mods öffnet sich, und geänderte Werte wirken.
 - **Texte:** Namen und Tooltips auf Deutsch und Englisch
@@ -675,6 +677,9 @@ Die neuesten Fixes stehen oben. Ein Strich heißt, dass die Fassung den Fehler n
 
 | Was schiefging | Lösung | 1.7.10 | 1.19.2 |
 | --- | --- | --- | --- |
+| Aus Three Freeze konnte man herausspringen oder -schwimmen, und das Sichtfeld wurde kleiner | Spieler behalten ihr Tempo, dafür ignoriert ihr Client die Bewegungstasten | S 1.2.5, K 1.4.9 | 1.3.10 |
+| Jeder Treffer auf ein schon eingefrorenes Ziel kostete wieder den vollen Preis | Bezahlt wird nur das Einfrieren | S 1.2.5, K 1.4.9 | 1.3.10 |
+| Eingefrorene Schleime hüpften einfach weiter | Sie springen nur noch auf der Stelle | S 1.2.5, K 1.4.9 | – |
 | Hungry gab auch für Erz Nahrung, das mit der Axt abgebaut wurde | Das Werkzeug muss für den Block gemacht sein, und er muss etwas fallen lassen | G und K 1.4.8 | 1.3.8 |
 | Beim Essen von Erz und Block flogen Krümel fremder Gegenstände | Blocktexturen auch im Item-Atlas, nur für die Krümel | G und K 1.4.6, 1.4.7 | – |
 | Hungry und Guerk hatten im Tooltip keine eigene Farbe | Farben eingetragen | – | 1.3.6 |
