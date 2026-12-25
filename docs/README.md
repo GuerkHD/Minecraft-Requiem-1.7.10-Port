@@ -68,10 +68,10 @@ Jede Fassung ist auf dem gleichen Stand, soweit ihre Minecraft-Version das zulä
 
 | Mod | Minecraft | Version | Inhalt | Branch |
 | --- | --- | --- | --- | --- |
-| Minecraft Requiem | 1.19.2 | [1.3.10](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.3.10-1.19.2) | Guerk und Stands | [`claude/minecraft-requiem-1.19.2-fixes`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes) |
-| Minecraft Requiem, Kombi | 1.7.10 | [1.4.9](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-combined-1.4.9-1.7.10) | Guerk und Stands | [`claude/minecraft-requiem-combined-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10) |
+| Minecraft Requiem | 1.19.2 | [1.3.11](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.3.11-1.19.2) | Guerk und Stands | [`claude/minecraft-requiem-1.19.2-fixes`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.19.2-fixes) |
+| Minecraft Requiem, Kombi | 1.7.10 | [1.4.10](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-combined-1.4.10-1.7.10) | Guerk und Stands | [`claude/minecraft-requiem-combined-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-combined-1.7.10) |
 | Gastrolithic Guerk | 1.7.10 | [1.4.8](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/gastrolithicguerk-1.4.8-1.7.10) | nur Guerk | [`claude/gastrolithic-guerk-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10) |
-| Minecraft Requiem | 1.7.10 | [1.2.5](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.2.5-1.7.10) | nur Stands | [`claude/minecraft-requiem-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10) |
+| Minecraft Requiem | 1.7.10 | [1.2.6](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/releases/tag/minecraftrequiem-1.2.6-1.7.10) | nur Stands | [`claude/minecraft-requiem-1.7.10`](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10) |
 
 ![Stammbaum der Fassungen: aus dem Original wurden die Kombi-Mod, zwei Einzelmods und die heutige 1.19.2-Fassung](img/stammbaum.png)
 
@@ -131,6 +131,7 @@ Jede Zeile ist ein Schwung von Versionen, der neueste oben. Leere Felder heißen
 
 | Datum | 1.19.2 | Kombi 1.7.10 | Guerk 1.7.10 | Stands 1.7.10 | Inhalt |
 | --- | --- | --- | --- | --- | --- |
+| 25.12.2026 | 1.3.11 | 1.4.10 |  | 1.2.6 | Config-Kommentar zu Echoes wieder im alten Wortlaut |
 | 25.12.2026 | 1.3.10 | 1.4.9 |  | 1.2.5 | Three Freeze hält Spieler fest und kostet nur noch einmal |
 | 20.12.2026 | 1.3.9 |  |  |  | Hungry mit dem Flavor-Text „Gastrolithisch!“ |
 | 20.12.2026 | 1.3.8 | 1.4.8 | 1.4.8 |  | Hungry frisst, wofür das Werkzeug gemacht ist |
